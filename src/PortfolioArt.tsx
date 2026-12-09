@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { ArchiveImage } from './ArchiveImage'
 import type { Project } from './archiveData'
 
-export function ConceptFolder({ project }: { project: Project }) {
+export function ProjectArtwork({ project }: { project: Project }) {
   const phone = <div className="concept-phone" aria-hidden="true">
     <span>{project.name}</span>
     <svg viewBox="0 0 180 160"><path d="M0 27C82-12 154-10 179 69C136 151 67 161 0 124Z" /></svg>
@@ -11,15 +11,21 @@ export function ConceptFolder({ project }: { project: Project }) {
   </div>
 
   return (
+    <div className="folder-art">
+      {project.thumbnail
+        ? <ArchiveImage key={project.thumbnail.path} className="project-screenshot" asset={project.thumbnail} fallback={phone} />
+        : phone}
+      {project.artifact && <ArchiveImage key={project.artifact.path} className="folder-artifact" asset={project.artifact} />}
+    </div>
+  )
+}
+
+export function ConceptFolder({ project }: { project: Project }) {
+  return (
     <article className={`folder folder--${project.theme}`}>
       <p className="folder-tab">{project.id} / {project.name}</p>
       <div className="folder-body">
-        <div className="folder-art">
-          {project.thumbnail
-            ? <ArchiveImage key={project.thumbnail.path} className="project-screenshot" asset={project.thumbnail} fallback={phone} />
-            : phone}
-          {project.artifact && <ArchiveImage key={project.artifact.path} className="folder-artifact" asset={project.artifact} />}
-        </div>
+        <ProjectArtwork project={project} />
         <h3>{project.title}</h3>
         <p className="folder-status">{project.status}</p>
         <Link className="concept-link" to={`/projects/${project.slug}`} aria-label={`View concept: ${project.name}, ${project.title}`}>

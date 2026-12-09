@@ -100,10 +100,13 @@ export default function App() {
           <Reveal><h2 id="archive-heading" tabIndex={-1}>The creative archive.</h2></Reveal>
           <p className="archive-subtitle">Explorations in Design &amp; Technology</p>
           <div className="archive-grid">
-            <p className="archive-intro">A collection of ideas exploring the intersection of human experience, creativity and technology.</p>
+            <div className="archive-lead">
+              <p className="archive-intro">A collection of ideas exploring the intersection of human experience, creativity and technology.</p>
+              <Link className="archive-directory" to="/work">Browse the archive <span aria-hidden="true">↗</span></Link>
+            </div>
             {projects.map(project => <Reveal key={project.id}><ConceptFolder project={project} /></Reveal>)}
           </div>
-          <Link className="archive-directory" to="/work">Browse the archive <span aria-hidden="true">↗</span></Link>
+
         </section>
 
         <section className="approach" id="approach" aria-labelledby="approach-heading">
@@ -130,7 +133,7 @@ export default function App() {
           </div>
           <div className="about-copy">
             <p className="eyebrow">Behind the design</p>
-            <h2 id="about-heading">Grounded in<br />curiosity. <em>Guided by<br />imagination.</em></h2>
+            <h2 id="about-heading">Grounded in curiosity. <em>Guided by imagination.</em></h2>
             <p className="body-copy">I'm Maya, a Chicago-based UX design student exploring the intersection of creativity, technology and human experience.</p>
             <dl>
               <div><dt>Studying</dt><dd>UX Design, DePaul University</dd></div>
@@ -143,7 +146,7 @@ export default function App() {
         <section className="contact" id="contact" aria-labelledby="contact-heading">
           <div>
             <p className="eyebrow">Let's connect</p>
-            <h2 id="contact-heading">Something in mind? <em>Let's imagine<br />what's possible.</em></h2>
+            <h2 id="contact-heading">Something in mind? <em>Let's imagine what's possible.</em></h2>
             <p className="body-copy">Open to UX design internships, creative collaborations and meaningful conversations.</p>
             <Link to="/contact" className="contact-button">Get in touch <span aria-hidden="true">↗</span></Link>
           </div>

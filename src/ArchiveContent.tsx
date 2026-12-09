@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { assetUrl, experiments, profile, projects, studioNotes, studySections, type Asset, type Entry, type Project, type StudioEntry } from './archiveData'
-import { ConceptFolder } from './PortfolioArt'
+import { ConceptFolder, ProjectArtwork } from './PortfolioArt'
 import { ArchiveImage } from './ArchiveImage'
 
 function Gallery({ assets }: { assets: Asset[] }) {
@@ -62,14 +62,19 @@ export function ProjectView({ project, full }: { project: Project; full: boolean
   const hasStudy = completeSections.length > 0 || !!project.gallery?.length || !!project.prototypes?.length
   return <>
     <Link className="archive-back" to={full ? `/projects/${project.slug}` : '/work'}>← {full ? 'Project quick view' : 'The creative archive'}</Link>
-    <PageHeading title={project.title} kicker={`${project.name} · ${project.status}`} description={project.description} />
+    <div className="project-intro">
+      <div className="project-intro-copy">
+        <PageHeading title={project.title} kicker={`${project.name} · ${project.status}`} description={project.description} />
+        <Details preview={preview} fields={full ? [...fields, ['Category', project.category], ['Team', project.team], ['Timeline', project.timeline], ['Tools', project.tools?.join(', ')]] : fields} />
+        {project.status !== 'Case study ready' && !full && <p className="project-note">Project documentation will be added as it becomes available.</p>}
+        {!full && <Link className="archive-action" to={studyPath}>View case study <span aria-hidden="true">↗</span></Link>}
+      </div>
+      <figure className={`project-visual folder--${project.theme}`}>
+        <ProjectArtwork project={project} />
+        {!project.thumbnail && <figcaption>Concept illustration</figcaption>}
+      </figure>
+    </div>
     {import.meta.env.DEV && <label className="archive-preview"><input type="checkbox" checked={showSlots} onChange={event => setShowSlots(event.target.checked)} /> Show empty content slots</label>}
-    <section className="archive-entry">
-      <h2>{full ? 'Project overview' : 'Quick view'}</h2>
-      {project.status !== 'Case study ready' && <p className="archive-empty">This project is part of Maya’s evolving archive. Project documentation will be added as it becomes available.</p>}
-      <Details preview={preview} fields={full ? [...fields, ['Category', project.category], ['Team', project.team], ['Timeline', project.timeline], ['Tools', project.tools?.join(', ')]] : fields} />
-      {!full && <Link className="archive-action" to={studyPath}>View case study <span aria-hidden="true">↗</span></Link>}
-    </section>
     {full && <>
       {!hasStudy && !preview && <p className="archive-empty">Case-study materials are forthcoming.</p>}
       {(preview || completeSections.length > 0) && <nav aria-label="Case study contents" className="archive-index">
@@ -103,7 +108,7 @@ export function StudioPage({ notes, entry }: { notes: boolean; entry?: StudioEnt
     <PageHeading title={name} />
     <Link className="archive-back" to={notes ? '/playground' : '/studio-notes'}>{notes ? 'Explore the Playground' : 'Read Studio Notes'} →</Link>
     {entries.length ? <ul className="archive-list">{entries.map(item => <li key={item.slug}><Link to={`${path}/${item.slug}`}>{item.title}</Link>{item.summary && <p>{item.summary}</p>}</li>)}</ul>
-      : <p className="archive-empty"> {notes ? 'Studio notes will appear here as they are published.' : 'Experiments will appear here as they are ready to share.'}</p>}
+      : <p className="archive-empty">{notes ? 'Studio notes will appear here as they are published.' : 'Experiments will appear here as they are ready to share.'}</p>}
   </>
 }
 
