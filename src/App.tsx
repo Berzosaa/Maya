@@ -3,6 +3,7 @@ import { BotanicalPhoto, Reveal } from './PortfolioMotion'
 import { Link } from 'react-router'
 import { SiteNavigation } from './SiteNavigation'
 import { ArrowIcon } from './ArrowIcon'
+import { CreativeIntroduction } from './CreativeIntroduction'
 import { PortfolioRoutes } from './PortfolioRoutes'
 import { ArchiveImage } from './ArchiveImage'
 import { assetUrl, profile, projects } from './archiveData'
@@ -61,7 +62,7 @@ export default function App() {
           </nav>
           <nav aria-label="Connect">
             <h2>Connect</h2>
-            {profile.linkedin && <a href={profile.linkedin}>LinkedIn <ArrowIcon /></a>}
+            <a href="https://www.linkedin.com/in/berzosa-m/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn <ArrowIcon /></a>
             <Link to="/contact">Contact <ArrowIcon /></Link>
           </nav>
         </div>
@@ -98,6 +99,7 @@ export default function App() {
       </header>
 
       <main className="home-chapters" id="main" tabIndex={-1}>
+        <CreativeIntroduction />
         <section className="archive" id="work" aria-labelledby="archive-heading">
           <Reveal><h2 id="archive-heading" tabIndex={-1}>The creative archive.</h2></Reveal>
           <p className="archive-subtitle">Explorations in Design &amp; Technology</p>
