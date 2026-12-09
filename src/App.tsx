@@ -97,15 +97,15 @@ export default function App() {
         <a className="hero-explore" href="#work">Explore <ArrowIcon direction="down" /></a>
       </header>
 
-      <main id="main" tabIndex={-1}>
+      <main className="home-chapters" id="main" tabIndex={-1}>
         <section className="archive" id="work" aria-labelledby="archive-heading">
           <Reveal><h2 id="archive-heading" tabIndex={-1}>The creative archive.</h2></Reveal>
           <p className="archive-subtitle">Explorations in Design &amp; Technology</p>
           <div className="archive-grid">
-            <div className="archive-lead">
+            <Reveal className="archive-lead">
               <p className="archive-intro">This archive documents my development as a designer through the projects I've taken on during my time at DePaul. Each project reflects my understanding of design at a different point in my education.</p>
               <Link className="archive-directory" to="/work">Browse the archive <ArrowIcon /></Link>
-            </div>
+            </Reveal>
             {projects.map(project => <Reveal key={project.id}><ConceptFolder project={project} /></Reveal>)}
           </div>
 
@@ -129,11 +129,11 @@ export default function App() {
         </section>
 
         <section className="about" id="about" aria-labelledby="about-heading">
-          <div className="portraits">
+          <Reveal className="portraits">
             <div className="polaroid portrait">{profile.portrait ? <ArchiveImage asset={profile.portrait} fallback={<span>Portrait forthcoming</span>} /> : <span>Portrait forthcoming</span>}</div>
             <div className="polaroid lifestyle">{profile.lifestyle ? <ArchiveImage asset={profile.lifestyle} fallback={<span>Lifestyle photo forthcoming</span>} /> : <span>Lifestyle photo forthcoming</span>}</div>
-          </div>
-          <div className="about-copy">
+          </Reveal>
+          <Reveal className="about-copy">
             <p className="eyebrow">Behind the design</p>
             <h2 id="about-heading">Grounded in curiosity. <em>Guided by imagination.</em></h2>
             <p className="body-copy">I'm currently studying User Experience Design at DePaul University in Chicago. What drew me to UX was the realization that design has a much larger influence on our everyday experiences than we tend to notice.</p>
@@ -142,16 +142,16 @@ export default function App() {
               <div><dt>Based in</dt><dd>Chicago, Illinois</dd></div>
             </dl>
             <Link className="about-more" to="/about">More about me <ArrowIcon /></Link>
-          </div>
+          </Reveal>
         </section>
 
         <section className="contact" id="contact" aria-labelledby="contact-heading">
-          <div>
+          <Reveal>
             <p className="eyebrow">Let's connect</p>
             <h2 id="contact-heading">Something in mind? <em>Let's imagine what's possible.</em></h2>
             <p className="body-copy">I'm currently looking for an internship where I can apply what I've been learning at DePaul to design problems outside the classroom.</p>
             <Link to="/contact" className="contact-button">Get in touch <ArrowIcon /></Link>
-          </div>
+          </Reveal>
           <Reveal><ContactArt /></Reveal>
         </section>
       </main>

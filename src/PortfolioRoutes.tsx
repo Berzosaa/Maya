@@ -81,9 +81,9 @@ function Pages({ home, enabled }: { home: ReactNode; enabled: boolean }) {
   return (
     <motion.div
       key={pageKey}
-      initial={enabled && !homePage ? { opacity: 0.75, y: 7 } : false}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: enabled ? 0.3 : 0, ease }}
+      initial={enabled && current.current !== undefined ? { opacity: 0.9 } : false}
+      animate={{ opacity: 1 }}
+      transition={{ duration: enabled ? 0.24 : 0, ease }}
     >
       {homePage ? home : <>
         <a className="skip-link" href={`#${location.pathname}?section=main`}>Skip to content</a>

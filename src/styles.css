@@ -50,9 +50,17 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; }
   text-align: center;
   color: var(--cream);
   background: #26291b;
-  border-bottom: var(--space-3) solid #541f38;
-  padding-bottom: clamp(1.5rem, 4vw, 3rem); }
+  padding-bottom: clamp(3rem, 5.6vw, 5rem); }
 .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: sepia(.18) saturate(.87) brightness(.72); }
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: clamp(1.25rem, 3.2vw, 3rem);
+  background: var(--cream);
+  clip-path: ellipse(77% 100% at 43% 100%);
+  pointer-events: none;
+}
 .hero::before { content: ""; position: absolute; inset: 0; background: #1d231565; z-index: -1; }
 .hero-nav { display: flex; justify-content: space-between; align-items: center; width: 100%; padding-block: var(--space-4); gap: var(--space-3); }
 .monogram { font-size: clamp(1.25rem, 1.8vw, 1.5rem); }
@@ -193,13 +201,13 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; }
 
 @media (prefers-reduced-motion: no-preference) {
   .portfolio[data-reduce-motion="false"] .hero h1 > * {
-    animation: title-reveal .62s var(--motion-ease) both;
+    animation: title-reveal .68s var(--motion-ease) both;
   }
-  .portfolio[data-reduce-motion="false"] .hero h1 > span { animation-delay: .085s; }
+  .portfolio[data-reduce-motion="false"] .hero h1 > span { animation-delay: .075s; }
   .portfolio[data-reduce-motion="false"] :is(.hero-discipline, .hero-purpose) {
     animation: context-reveal .5s var(--motion-ease) both;
   }
-  .portfolio[data-reduce-motion="false"] .hero-purpose { animation-delay: .15s; }
+  .portfolio[data-reduce-motion="false"] .hero-purpose { animation-delay: .12s; }
   .portfolio[data-reduce-motion="false"] .hero-nav nav a::after {
     transition: transform .28s var(--motion-ease);
   }
@@ -233,11 +241,11 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; }
 }
 
 @keyframes title-reveal {
-  from { clip-path: inset(-25% -8% 42%); opacity: .7; transform: translateY(.12em); }
+  from { clip-path: inset(-25% -8% 24%); opacity: .86; transform: translateY(.09em); }
   to { clip-path: inset(-25% -8% -45%); opacity: 1; transform: none; }
 }
 @keyframes context-reveal {
-  from { opacity: .65; transform: translateY(5px); }
+  from { opacity: .86; transform: translateY(4px); }
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -438,4 +446,74 @@ img[data-loading="true"] { position: absolute; visibility: hidden; width: 1px; h
     transition-delay: 0s;
   }
   .portfolio[data-reduce-motion="false"] .menu-toggle path { transition: transform .18s ease, opacity .18s ease; }
+}
+
+
+.home-chapters .archive { padding-block-start: clamp(1.5rem, 3.5vw, 3rem); }
+.home-chapters .archive + .approach {
+  position: relative;
+}
+.home-chapters .archive + .approach::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: #343d2436;
+  margin-bottom: var(--space-5);
+}
+.home-chapters .about { position: relative; isolation: isolate; }
+.home-chapters .about::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 calc(100% - 1px);
+  height: clamp(.5rem, 1.25vw, 1.25rem);
+  background: var(--sage);
+  clip-path: ellipse(78% 100% at 58% 100%);
+  pointer-events: none;
+  z-index: -1;
+}
+@media (max-width: 48rem) {
+  .home-chapters .folder-art { aspect-ratio: 3 / 2; }
+  .home-chapters .concept-phone { width: 30%; }
+  .home-chapters .archive-grid { row-gap: var(--space-5); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio[data-reduce-motion="false"] :is(.concept-link, .archive-action, .archive-directory, .about-more, .archive-back) .site-arrow {
+    display: inline-block;
+    transition: transform .22s var(--motion-ease);
+  }
+  .portfolio[data-reduce-motion="false"] :is(.folder:focus-within .concept-link, .archive-action:focus-visible, .archive-directory:focus-visible, .about-more:focus-visible) .site-arrow {
+    transform: translate(2px, -2px);
+  }
+  .portfolio[data-reduce-motion="false"] :is(.folder-body, .contact-button, .menu-toggle) {
+    transition: transform .22s var(--motion-ease);
+  }
+  .portfolio[data-reduce-motion="false"] :is(.folder:active .folder-body, .contact-button:active, .menu-toggle:active) {
+    transform: translateY(1px);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .portfolio[data-reduce-motion="false"] :is(.folder:hover .concept-link, .archive-action:hover, .archive-directory:hover, .about-more:hover) .site-arrow {
+      transform: translate(2px, -2px);
+    }
+    .portfolio[data-reduce-motion="false"] .contact-art :is(.contact-board, .type-card, .swatches--paper) {
+      transition: transform .42s var(--motion-ease);
+    }
+    .portfolio[data-reduce-motion="false"] .contact-art:hover .contact-board { transform: translateY(-3px) rotate(-6deg); }
+    .portfolio[data-reduce-motion="false"] .contact-art:hover .type-card { transform: translateY(3px) rotate(8deg); }
+    .portfolio[data-reduce-motion="false"] .contact-art:hover .swatches--paper { transform: translateX(-2px) rotate(-3deg); }
+  }
+  @supports (animation-timeline: scroll()) {
+    @media (pointer: coarse) {
+      .portfolio[data-reduce-motion="false"] .hero-photo {
+        inset-block: -16px;
+        height: calc(100% + 32px);
+        animation: botanical-drift linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0px 480px;
+      }
+    }
+  }
+}
+@keyframes botanical-drift {
+  to { transform: translateY(14px); }
 }
