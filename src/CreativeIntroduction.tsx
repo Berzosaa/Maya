@@ -14,8 +14,8 @@ function Wireframe() {
         <path d="M145 86h35v14h-35zM25 121h53v30H25zm61 0h53v30H86zm61 0h53v30h-53z" />
         <path d="M29 127l43 19m18-19 43 19m18-19 42 19" opacity=".45" />
         <path d="M248 39q-8 0-8 8v111q0 8 8 8h47q8 0 8-8V47q0-8-8-8zm15 8h18m-33 11h47v37h-47zm2 47h42m-42 7h31m-31 8h37m-37 12h27v13h-27z" />
-        <path d="M239 28q-25-18-49 10m1-8-3 10 10-2" stroke="var(--wine)" strokeLinecap="round" />
-        <path d="M107 176q19 8 48 2M281 176q-19 6-32 0" stroke="var(--wine)" strokeLinecap="round" />
+        <path d="M239 28q-25-18-49 10m1-8-3 10 10-2" stroke="var(--plum)" strokeLinecap="round" />
+        <path d="M107 176q19 8 48 2M281 176q-19 6-32 0" stroke="var(--plum)" strokeLinecap="round" />
       </g>
     </svg>
   )
