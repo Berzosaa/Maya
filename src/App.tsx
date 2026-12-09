@@ -7,9 +7,9 @@ import { assetUrl, profile, projects } from './archiveData'
 import { ConceptFolder, ProcessArt, ContactArt } from './PortfolioArt'
 
 const phases = [
-  { title: 'Understand.', description: 'Research, empathy and discovering what people actually need.', art: 'understand' },
-  { title: 'Experiment.', description: 'Exploring possibilities through wireframes, visual systems and prototypes.', art: 'experiment' },
-  { title: 'Refine.', description: 'Turning creative ideas into intentional, usable digital experiences.', art: 'refine' },
+  { title: 'Understand.', description: 'Before deciding what needs to change, I want to understand why the existing experience works the way it does. What initially seems like a design problem can turn out to be something entirely different.', art: 'understand' },
+  { title: 'Experiment.', description: 'Putting an idea into a visual form helps me understand it better. Sometimes what makes sense in my head doesn\'t translate into an interface the way I expected.', art: 'experiment' },
+  { title: 'Refine.', description: 'Revisiting a design gives me the opportunity to recognize things I might have overlooked when I was first working on it.', art: 'refine' },
 ] as const
 
 export default function App() {
@@ -47,7 +47,7 @@ export default function App() {
         <div className="footer-grid">
           <div>
             <a className="footer-name" href="#/">Maya <em>Berzosa.</em></a>
-            <p>UX designer &amp; creative thinker.</p>
+            <p>UX design student at DePaul University.</p>
           </div>
           <nav aria-label="Explore">
             <h2>Explore</h2>
@@ -101,7 +101,7 @@ export default function App() {
           <p className="archive-subtitle">Explorations in Design &amp; Technology</p>
           <div className="archive-grid">
             <div className="archive-lead">
-              <p className="archive-intro">A collection of ideas exploring the intersection of human experience, creativity and technology.</p>
+              <p className="archive-intro">This archive documents my development as a designer through the projects I've taken on during my time at DePaul. Each project reflects my understanding of design at a different point in my education.</p>
               <Link className="archive-directory" to="/work">Browse the archive <span aria-hidden="true">↗</span></Link>
             </div>
             {projects.map(project => <Reveal key={project.id}><ConceptFolder project={project} /></Reveal>)}
@@ -134,7 +134,7 @@ export default function App() {
           <div className="about-copy">
             <p className="eyebrow">Behind the design</p>
             <h2 id="about-heading">Grounded in curiosity. <em>Guided by imagination.</em></h2>
-            <p className="body-copy">I'm Maya, a Chicago-based UX design student exploring the intersection of creativity, technology and human experience.</p>
+            <p className="body-copy">I'm currently studying User Experience Design at DePaul University in Chicago. What drew me to UX was the realization that design has a much larger influence on our everyday experiences than we tend to notice.</p>
             <dl>
               <div><dt>Studying</dt><dd>UX Design, DePaul University</dd></div>
               <div><dt>Based in</dt><dd>Chicago, Illinois</dd></div>
@@ -147,7 +147,7 @@ export default function App() {
           <div>
             <p className="eyebrow">Let's connect</p>
             <h2 id="contact-heading">Something in mind? <em>Let's imagine what's possible.</em></h2>
-            <p className="body-copy">Open to UX design internships, creative collaborations and meaningful conversations.</p>
+            <p className="body-copy">I'm currently looking for an internship where I can apply what I've been learning at DePaul to design problems outside the classroom.</p>
             <Link to="/contact" className="contact-button">Get in touch <span aria-hidden="true">↗</span></Link>
           </div>
           <Reveal><ContactArt /></Reveal>

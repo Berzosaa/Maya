@@ -45,7 +45,7 @@ export function WorkPage() {
   return <>
     <PageHeading title="The creative archive." kicker="Explorations in Design & Technology" />
     <div className="archive-grid">
-      <p className="archive-intro">A collection of ideas exploring the intersection of human experience, creativity and technology.</p>
+      <p className="archive-intro">This archive documents my development as a designer through the projects I've taken on during my time at DePaul. Each project reflects my understanding of design at a different point in my education.</p>
       {projects.map(project => <ConceptFolder key={project.id} project={project} />)}
     </div>
   </>
@@ -66,7 +66,7 @@ export function ProjectView({ project, full }: { project: Project; full: boolean
       <div className="project-intro-copy">
         <PageHeading title={project.title} kicker={`${project.name} · ${project.status}`} description={project.description} />
         <Details preview={preview} fields={full ? [...fields, ['Category', project.category], ['Team', project.team], ['Timeline', project.timeline], ['Tools', project.tools?.join(', ')]] : fields} />
-        {project.status !== 'Case study ready' && !full && <p className="project-note">Project documentation will be added as it becomes available.</p>}
+        {project.status !== 'Case study ready' && !full && <p className="project-note">This project is currently in development. I'll be documenting my process here as the project progresses.</p>}
         {!full && <Link className="archive-action" to={studyPath}>View case study <span aria-hidden="true">↗</span></Link>}
       </div>
       <figure className={`project-visual folder--${project.theme}`}>
@@ -76,7 +76,7 @@ export function ProjectView({ project, full }: { project: Project; full: boolean
     </div>
     {import.meta.env.DEV && <label className="archive-preview"><input type="checkbox" checked={showSlots} onChange={event => setShowSlots(event.target.checked)} /> Show empty content slots</label>}
     {full && <>
-      {!hasStudy && !preview && <p className="archive-empty">Case-study materials are forthcoming.</p>}
+      {!hasStudy && !preview && <p className="archive-empty">This project is currently in development. I'll be documenting my process here as the project progresses.</p>}
       {(preview || completeSections.length > 0) && <nav aria-label="Case study contents" className="archive-index">
         {(preview ? studySections : completeSections).map(([key, label]) => <a key={key} href={`#${studyPath}?section=${key}`}>{label}</a>)}
       </nav>}
@@ -108,13 +108,13 @@ export function StudioPage({ notes, entry }: { notes: boolean; entry?: StudioEnt
     <PageHeading title={name} />
     <Link className="archive-back" to={notes ? '/playground' : '/studio-notes'}>{notes ? 'Explore the Playground' : 'Read Studio Notes'} →</Link>
     {entries.length ? <ul className="archive-list">{entries.map(item => <li key={item.slug}><Link to={`${path}/${item.slug}`}>{item.title}</Link>{item.summary && <p>{item.summary}</p>}</li>)}</ul>
-      : <p className="archive-empty">{notes ? 'Studio notes will appear here as they are published.' : 'Experiments will appear here as they are ready to share.'}</p>}
+      : <p className="archive-empty">{notes ? 'A lot of my inspiration comes from things that weren\'t necessarily created with digital design in mind. This is where I document those observations and explore how they might influence my own work.' : 'Sometimes an idea is interesting enough to explore without knowing what it will eventually become. The playground gives me somewhere to work through those ideas without the expectations of a finished project.'}</p>}
   </>
 }
 
 export function ProfilePage({ page }: { page: 'about' | 'resume' | 'contact' }) {
   if (page === 'about') return <>
-    <PageHeading title="Behind the design." kicker="About Maya" description="I'm Maya, a Chicago-based UX design student exploring the intersection of creativity, technology and human experience." />
+    <PageHeading title="Behind the design." kicker="About Maya" description="I'm currently studying User Experience Design at DePaul University in Chicago. What drew me to UX was the realization that design has a much larger influence on our everyday experiences than we tend to notice." />
     <Details fields={[[ 'Studying', 'UX Design, DePaul University'], ['Graduating', '2028'], ['Based in', 'Chicago, Illinois']]} />
     <Link className="archive-action" to="/resume">View résumé</Link>
   </>
@@ -124,7 +124,7 @@ export function ProfilePage({ page }: { page: 'about' | 'resume' | 'contact' }) 
     {profile.resume ? <a className="archive-action" href={assetUrl(profile.resume)} download>Download résumé (PDF)</a> : <p className="archive-empty">A downloadable résumé will be available here when it is ready.</p>}
   </>
   return <>
-    <PageHeading title="Let's connect." description="Open to UX design internships, creative collaborations and meaningful conversations." />
+    <PageHeading title="Let's connect." description="I'm currently looking for an internship where I can apply what I've been learning at DePaul to design problems outside the classroom." />
     {profile.email && <a className="archive-action" href={`mailto:${profile.email}`}>Email Maya</a>}
     {profile.linkedin && <a className="archive-action" href={profile.linkedin}>LinkedIn ↗</a>}
     {!profile.email && !profile.linkedin && <p className="archive-empty">Direct contact details will be added here.</p>}
