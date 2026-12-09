@@ -1,0 +1,131 @@
+import { useState } from 'react'
+import { Link } from 'react-router'
+import { assetUrl, experiments, profile, projects, studioNotes, studySections, type Asset, type Entry, type Project, type StudioEntry } from './archiveData'
+import { ConceptFolder } from './PortfolioArt'
+import { ArchiveImage } from './ArchiveImage'
+
+function Gallery({ assets }: { assets: Asset[] }) {
+  return <div className="archive-gallery">{assets.map(asset => (
+    <figure key={asset.path}>
+      <ArchiveImage asset={asset} />
+      {asset.caption && <figcaption>{asset.caption}</figcaption>}
+    </figure>
+  ))}</div>
+}
+
+function EntryBody({ entry }: { entry: Entry }) {
+  return <>
+    {entry.paragraphs?.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+    {!!entry.images?.length && <Gallery assets={entry.images} />}
+    {!!entry.links?.length && <ul>{entry.links.map(link => <li key={link.url}><a href={link.url}>{link.label}</a></li>)}</ul>}
+  </>
+}
+
+function hasContent(entry?: Entry) {
+  return Boolean(entry?.paragraphs?.length || entry?.images?.length || entry?.links?.length)
+}
+
+function Details({ fields, preview = false }: { fields: [string, string | undefined][]; preview?: boolean }) {
+  const visible = fields.filter(([, value]) => value || preview)
+  if (!visible.length) return null
+  return <dl className="archive-details">{visible.map(([label, value]) => (
+    <div key={label}><dt>{label}</dt><dd>{value || 'Content slot'}</dd></div>
+  ))}</dl>
+}
+
+function PageHeading({ title, kicker, description }: { title: string; kicker?: string; description?: string }) {
+  return <header className="archive-page-heading">
+    {kicker && <p className="eyebrow">{kicker}</p>}
+    <h1>{title}</h1>
+    {description && <p>{description}</p>}
+  </header>
+}
+
+export function WorkPage() {
+  return <>
+    <PageHeading title="The creative archive." kicker="Explorations in Design & Technology" />
+    <div className="archive-grid">
+      <p className="archive-intro">A collection of ideas exploring the intersection of human experience, creativity and technology.</p>
+      {projects.map(project => <ConceptFolder key={project.id} project={project} />)}
+    </div>
+  </>
+}
+
+export function ProjectView({ project, full }: { project: Project; full: boolean }) {
+  const [showSlots, setShowSlots] = useState(false)
+  const preview = import.meta.env.DEV && showSlots
+  const studyPath = `/projects/${project.slug}/case-study`
+  const fields: [string, string | undefined][] = [
+    ['Purpose', project.purpose], ['Role', project.role], ['Contribution', project.contribution], ['Available outcome', project.outcome],
+  ]
+  const completeSections = studySections.filter(([key]) => hasContent(project.study?.[key]))
+  const hasStudy = completeSections.length > 0 || !!project.gallery?.length || !!project.prototypes?.length
+  return <>
+    <Link className="archive-back" to={full ? `/projects/${project.slug}` : '/work'}>← {full ? 'Project quick view' : 'The creative archive'}</Link>
+    <PageHeading title={project.title} kicker={`${project.name} · ${project.status}`} description={project.description} />
+    {import.meta.env.DEV && <label className="archive-preview"><input type="checkbox" checked={showSlots} onChange={event => setShowSlots(event.target.checked)} /> Show empty content slots</label>}
+    <section className="archive-entry">
+      <h2>{full ? 'Project overview' : 'Quick view'}</h2>
+      {project.status !== 'Case study ready' && <p className="archive-empty">This project is part of Maya’s evolving archive. Project documentation will be added as it becomes available.</p>}
+      <Details preview={preview} fields={full ? [...fields, ['Category', project.category], ['Team', project.team], ['Timeline', project.timeline], ['Tools', project.tools?.join(', ')]] : fields} />
+      {!full && <Link className="archive-action" to={studyPath}>View case study <span aria-hidden="true">↗</span></Link>}
+    </section>
+    {full && <>
+      {!hasStudy && !preview && <p className="archive-empty">Case-study materials are forthcoming.</p>}
+      {(preview || completeSections.length > 0) && <nav aria-label="Case study contents" className="archive-index">
+        {(preview ? studySections : completeSections).map(([key, label]) => <a key={key} href={`#${studyPath}?section=${key}`}>{label}</a>)}
+      </nav>}
+      {studySections.map(([key, label]) => {
+        const entry = project.study?.[key]
+        return (hasContent(entry) || preview) && <section className="archive-entry" id={key} key={key}>
+          <h2>{label}</h2>
+          {entry && hasContent(entry) ? <EntryBody entry={entry} /> : <p className="archive-empty">Content slot</p>}
+        </section>
+      })}
+      {(preview || !!project.gallery?.length) && <section className="archive-entry"><h2>Gallery</h2>{project.gallery?.length ? <Gallery assets={project.gallery} /> : <p className="archive-empty">Image slots</p>}</section>}
+      {(preview || !!project.colors?.length) && <section className="archive-entry"><h2>Project colors</h2>{project.colors?.length ? <ul className="archive-colors">{project.colors.map(color => <li key={color}><span style={{ backgroundColor: color }} />{color}</li>)}</ul> : <p className="archive-empty">Palette slot</p>}</section>}
+      {(preview || !!project.prototypes?.length) && <section className="archive-entry"><h2>Prototypes</h2>{project.prototypes?.length ? <EntryBody entry={{ links: project.prototypes }} /> : <p className="archive-empty">Prototype link slot</p>}</section>}
+    </>}
+    {preview && <section className="archive-entry"><h2>Project thumbnail</h2>{project.thumbnail ? <ArchiveImage asset={project.thumbnail} /> : <p className="archive-empty">Thumbnail slot</p>}<h2>Folder artifact</h2>{project.artifact ? <ArchiveImage asset={project.artifact} /> : <p className="archive-empty">Artifact image slot</p>}</section>}
+  </>
+}
+
+export function StudioPage({ notes, entry }: { notes: boolean; entry?: StudioEntry }) {
+  const path = notes ? '/studio-notes' : '/playground'
+  const name = notes ? 'Studio Notes' : 'Playground'
+  const entries = notes ? studioNotes : experiments
+  if (entry) return <>
+    <Link className="archive-back" to={path}>← {name}</Link>
+    <PageHeading title={entry.title} kicker={name} description={entry.summary} />
+    <section className="archive-entry">{entry.content && hasContent(entry.content) ? <EntryBody entry={entry.content} /> : <p className="archive-empty">This entry is in development.</p>}</section>
+  </>
+  return <>
+    <PageHeading title={name} />
+    <Link className="archive-back" to={notes ? '/playground' : '/studio-notes'}>{notes ? 'Explore the Playground' : 'Read Studio Notes'} →</Link>
+    {entries.length ? <ul className="archive-list">{entries.map(item => <li key={item.slug}><Link to={`${path}/${item.slug}`}>{item.title}</Link>{item.summary && <p>{item.summary}</p>}</li>)}</ul>
+      : <p className="archive-empty"> {notes ? 'Studio notes will appear here as they are published.' : 'Experiments will appear here as they are ready to share.'}</p>}
+  </>
+}
+
+export function ProfilePage({ page }: { page: 'about' | 'resume' | 'contact' }) {
+  if (page === 'about') return <>
+    <PageHeading title="Behind the design." kicker="About Maya" description="I'm Maya, a Chicago-based UX design student exploring the intersection of creativity, technology and human experience." />
+    <Details fields={[[ 'Studying', 'UX Design, DePaul University'], ['Graduating', '2028'], ['Based in', 'Chicago, Illinois']]} />
+    <Link className="archive-action" to="/resume">View résumé</Link>
+  </>
+  if (page === 'resume') return <>
+    <PageHeading title="Résumé." kicker="Maya Berzosa" />
+    <Details fields={[[ 'Education', 'UX Design, DePaul University'], ['Expected graduation', '2028']]} />
+    {profile.resume ? <a className="archive-action" href={assetUrl(profile.resume)} download>Download résumé (PDF)</a> : <p className="archive-empty">A downloadable résumé will be available here when it is ready.</p>}
+  </>
+  return <>
+    <PageHeading title="Let's connect." description="Open to UX design internships, creative collaborations and meaningful conversations." />
+    {profile.email && <a className="archive-action" href={`mailto:${profile.email}`}>Email Maya</a>}
+    {profile.linkedin && <a className="archive-action" href={profile.linkedin}>LinkedIn ↗</a>}
+    {!profile.email && !profile.linkedin && <p className="archive-empty">Direct contact details will be added here.</p>}
+  </>
+}
+
+export function MissingPage() {
+  return <><PageHeading title="This page isn’t in the archive." /><Link className="archive-action" to="/work">Browse the creative archive</Link></>
+}

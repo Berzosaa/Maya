@@ -1,54 +1,108 @@
-import { useEffect, useRef, type ComponentType, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { MotionConfig, motion } from 'framer-motion'
-import { HashRouter, Link, matchPath, useLocation, useNavigationType } from 'react-router'
+import { HashRouter, NavLink, matchPath, useLocation, useNavigationType } from 'react-router'
 import { ease, MotionEnabled } from './PortfolioMotion'
+import { MissingPage, ProfilePage, ProjectView, StudioPage, WorkPage } from './ArchiveContent'
+import { experiments, projects, studioNotes } from './archiveData'
 
-export type ProjectPage = { slug: string; Page: ComponentType }
+const navigationLinks = [
+  ['/', 'Home'], ['/work', 'Work'], ['/playground', 'Playground'], ['/studio-notes', 'Studio Notes'],
+  ['/about', 'About'], ['/resume', 'Résumé'], ['/contact', 'Contact'],
+] as const
+const homeSections = ['top', 'main', 'work', 'approach', 'about', 'contact']
 
-function Pages({ children, projects, enabled }: { children: ReactNode; projects: ProjectPage[]; enabled: boolean }) {
+function getPage(path: string) {
+  if (path === '/work') return <WorkPage />
+  if (path === '/about' || path === '/resume' || path === '/contact') return <ProfilePage page={path.slice(1) as 'about' | 'resume' | 'contact'} />
+  const study = matchPath('/projects/:slug/case-study', path)
+  const quick = matchPath('/projects/:slug', path)
+  if (study || quick) {
+    const slug = (study ?? quick)?.params.slug
+    const project = projects.find(item => item.slug === slug)
+    return project ? <ProjectView project={project} full={Boolean(study)} /> : <MissingPage />
+  }
+  for (const [root, entries] of [['/playground', experiments], ['/studio-notes', studioNotes]] as const) {
+    if (path === root) return <StudioPage notes={root === '/studio-notes'} />
+    const match = matchPath(`${root}/:slug`, path)
+    if (match) {
+      const entry = entries.find(item => item.slug === match.params.slug)
+      return entry ? <StudioPage notes={root === '/studio-notes'} entry={entry} /> : <MissingPage />
+    }
+  }
+  return <MissingPage />
+}
+
+function Pages({ home, enabled }: { home: ReactNode; enabled: boolean }) {
   const location = useLocation()
   const navigation = useNavigationType()
-  const slug = matchPath('/projects/:slug', location.pathname)?.params.slug
-  const project = projects.find(item => item.slug === slug)
-  const projectMain = useRef<HTMLElement>(null)
-  const previousProject = useRef<string | undefined>(undefined)
+  const legacy = !window.location.hash.startsWith('#/') && homeSections.includes(location.pathname.slice(1))
+  const homePage = location.pathname === '/' || legacy
+  const pageKey = homePage ? 'home' : location.pathname
+  const current = useRef<string | undefined>(undefined)
+  const entryKey = `${location.key}:${location.pathname}${location.search}`
+  const currentEntry = useRef(entryKey)
+  const positions = useRef(new Map<string, number>())
+  const main = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    if (project) {
-      window.scrollTo({ top: 0, behavior: 'instant' })
-      projectMain.current?.focus({ preventScroll: true })
-    } else if (previousProject.current && navigation !== 'POP') {
-      const heading = document.getElementById('archive-heading')
-      heading?.scrollIntoView({ behavior: 'instant' })
-      heading?.focus({ preventScroll: true })
+    const previous = window.history.scrollRestoration
+    window.history.scrollRestoration = 'manual'
+    const remember = () => positions.current.set(currentEntry.current, window.scrollY)
+    window.addEventListener('scroll', remember, { passive: true })
+    return () => {
+      window.history.scrollRestoration = previous
+      window.removeEventListener('scroll', remember)
     }
-    previousProject.current = project?.slug
-  }, [project, navigation])
+  }, [])
 
-  const Page = project?.Page
+  useLayoutEffect(() => {
+    const changedPage = current.current !== pageKey
+    current.current = pageKey
+    currentEntry.current = entryKey
+    if (legacy && !changedPage) return
+    const targetId = legacy ? location.pathname.slice(1) : new URLSearchParams(location.search).get('section')
+    const target = targetId && document.getElementById(targetId)
+    const saved = positions.current.get(entryKey)
+    if (navigation === 'POP' && saved !== undefined) {
+      window.scrollTo({ top: saved, behavior: 'instant' })
+    } else if (target) {
+      target.scrollIntoView({ behavior: changedPage ? 'instant' : 'auto' })
+      if (!legacy) {
+        target.tabIndex = -1
+        target.focus({ preventScroll: true })
+      }
+    } else if (changedPage || (homePage && !legacy)) {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    }
+    if (!target && changedPage && !homePage) main.current?.focus({ preventScroll: true })
+  }, [entryKey, homePage, legacy, location.pathname, location.search, navigation, pageKey])
+
   return (
     <motion.div
-      key={project?.slug ?? 'homepage'}
-      initial={enabled && (project || previousProject.current) ? { opacity: 0.65, y: 8 } : false}
+      key={pageKey}
+      initial={enabled && !homePage ? { opacity: 0.75, y: 7 } : false}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: enabled ? 0.32 : 0, ease }}
+      transition={{ duration: enabled ? 0.3 : 0, ease }}
     >
-      {Page
-        ? <main ref={projectMain} tabIndex={-1}>
-            <Link className="project-return" to="/work">← Back to the creative archive</Link>
-            <Page />
-          </main>
-        : children}
+      {homePage ? home : <>
+        <a className="skip-link" href={`#${location.pathname}?section=main`}>Skip to content</a>
+        <header className="archive-nav">
+          <NavLink className="monogram" to="/" aria-label="Maya Berzosa, home">MB.</NavLink>
+          <nav aria-label="Main navigation">{navigationLinks.map(([path, label]) => <NavLink key={path} to={path} end={path !== '/playground' && path !== '/studio-notes'}>{label}</NavLink>)}</nav>
+        </header>
+        <main className="archive-page" id="main" ref={main} tabIndex={-1}>{getPage(location.pathname)}</main>
+      </>}
     </motion.div>
   )
 }
 
-export function PortfolioRoutes({ enabled, projects, children }: { enabled: boolean; projects: ProjectPage[]; children: ReactNode }) {
+export function PortfolioRoutes({ enabled, children, footer }: { enabled: boolean; children: ReactNode; footer: ReactNode }) {
   return (
     <MotionEnabled.Provider value={enabled}>
       <MotionConfig reducedMotion={enabled ? 'user' : 'always'}>
         <HashRouter>
-          <Pages enabled={enabled} projects={projects}>{children}</Pages>
+          <Pages enabled={enabled} home={children} />
+          {footer}
         </HashRouter>
       </MotionConfig>
     </MotionEnabled.Provider>

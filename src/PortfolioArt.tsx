@@ -1,31 +1,30 @@
 import { Link } from 'react-router'
 
-export type Concept = {
-  label: string
-  name: string
-  title: string
-  theme: 'venus' | 'care' | 'orbit'
-  screenshot?: { path: string; alt: string }
-}
+import { ArchiveImage } from './ArchiveImage'
+import type { Project } from './archiveData'
 
-export function ConceptFolder({ concept, projectAvailable }: { concept: Concept; projectAvailable: boolean }) {
+export function ConceptFolder({ project }: { project: Project }) {
+  const phone = <div className="concept-phone" aria-hidden="true">
+    <span>{project.name}</span>
+    <svg viewBox="0 0 180 160"><path d="M0 27C82-12 154-10 179 69C136 151 67 161 0 124Z" /></svg>
+    <i /><i />
+  </div>
+
   return (
-    <article className={`folder folder--${concept.theme}`}>
-      <p className="folder-tab">{concept.label}</p>
+    <article className={`folder folder--${project.theme}`}>
+      <p className="folder-tab">{project.id} / {project.name}</p>
       <div className="folder-body">
         <div className="folder-art">
-          {concept.screenshot
-            ? <img className="project-screenshot" src={import.meta.env.BASE_URL + concept.screenshot.path} alt={concept.screenshot.alt} loading="lazy" />
-            : <div className="concept-phone" aria-hidden="true">
-                <span>{concept.name}</span>
-                <svg viewBox="0 0 180 160"><path d="M0 27C82-12 154-10 179 69C136 151 67 161 0 124Z" /></svg>
-                <i /><i />
-              </div>}
+          {project.thumbnail
+            ? <ArchiveImage key={project.thumbnail.path} className="project-screenshot" asset={project.thumbnail} fallback={phone} />
+            : phone}
+          {project.artifact && <ArchiveImage key={project.artifact.path} className="folder-artifact" asset={project.artifact} />}
         </div>
-        <h3>{concept.title}</h3>
-        {projectAvailable
-          ? <Link className="concept-link" to={`/projects/${concept.theme}`}>View concept <span aria-hidden="true">↗</span></Link>
-          : <span className="concept-link" aria-disabled="true">View concept <span aria-hidden="true">↗</span></span>}
+        <h3>{project.title}</h3>
+        <p className="folder-status">{project.status}</p>
+        <Link className="concept-link" to={`/projects/${project.slug}`} aria-label={`View concept: ${project.name}, ${project.title}`}>
+          View concept <span aria-hidden="true">↗</span>
+        </Link>
       </div>
     </article>
   )

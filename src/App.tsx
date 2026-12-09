@@ -1,29 +1,16 @@
 import { useEffect, useState } from 'react'
 import { BotanicalPhoto, Reveal } from './PortfolioMotion'
-import { PortfolioRoutes, type ProjectPage } from './PortfolioRoutes'
-import { ConceptFolder, ProcessArt, ContactArt, type Concept } from './PortfolioArt'
+import { Link } from 'react-router'
+import { PortfolioRoutes } from './PortfolioRoutes'
+import { ArchiveImage } from './ArchiveImage'
+import { assetUrl, profile, projects } from './archiveData'
+import { ConceptFolder, ProcessArt, ContactArt } from './PortfolioArt'
 
-const base = import.meta.env.BASE_URL
-const concepts: Concept[] = [
-  { label: '01 / VENUS', name: 'VENUS', title: 'Period tracking', theme: 'venus' },
-  { label: '02 / Daily care', name: 'Daily care', title: 'Medication reminders', theme: 'care' },
-  { label: '03 / Orbit', name: 'Orbit', title: 'Astrology & discovery', theme: 'orbit' },
-]
-const projects: ProjectPage[] = []
 const phases = [
   { title: 'Understand.', description: 'Research, empathy and discovering what people actually need.', art: 'understand' },
   { title: 'Experiment.', description: 'Exploring possibilities through wireframes, visual systems and prototypes.', art: 'experiment' },
   { title: 'Refine.', description: 'Turning creative ideas into intentional, usable digital experiences.', art: 'refine' },
 ] as const
-
-// Add destinations when Maya supplies a public email, résumé and LinkedIn profile.
-const destinations: { email?: string; resume?: string; linkedIn?: string } = {}
-
-function OptionalLink({ href, children, className }: { href?: string; children: React.ReactNode; className?: string }) {
-  return href
-    ? <a className={className} href={href}>{children}</a>
-    : <span className={className} aria-disabled="true">{children}</span>
-}
 
 export default function App() {
   const [manualReduction, setManualReduction] = useState(() => localStorage.getItem('maya-reduce-motion') === 'true')
@@ -53,20 +40,52 @@ export default function App() {
     localStorage.setItem('maya-reduce-motion', String(reduce))
   }
   const current = (section: string) => activeSection === section ? 'location' as const : undefined
-  const email = destinations.email && `mailto:${destinations.email}`
+
+
+  const footer = (
+      <footer className="footer">
+        <div className="footer-grid">
+          <div>
+            <a className="footer-name" href="#/">Maya <em>Berzosa.</em></a>
+            <p>UX designer &amp; creative thinker.</p>
+          </div>
+          <nav aria-label="Explore">
+            <h2>Explore</h2>
+            <Link to="/work">Work</Link>
+            <Link to="/about">About</Link>
+            <Link to="/resume">Résumé</Link>
+            <Link to="/playground">Playground</Link>
+            <Link to="/studio-notes">Studio Notes</Link>
+          </nav>
+          <nav aria-label="Connect">
+            <h2>Connect</h2>
+            {profile.linkedin && <a href={profile.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>}
+            <Link to="/contact">Contact <span aria-hidden="true">↗</span></Link>
+          </nav>
+        </div>
+        <div className="footer-bottom">
+          <small>© 2026 Maya Berzosa</small>
+          <label className="motion-toggle">
+            <input type="checkbox" checked={reduceMotion} disabled={systemReduction} title={systemReduction ? 'Reduced motion is enabled in your system settings' : undefined} onChange={event => changeMotion(event.target.checked)} />
+            <span className="toggle-track" aria-hidden="true" />
+            Reduce motion
+          </label>
+        </div>
+      </footer>
+  )
 
   return (
     <div className="portfolio" data-reduce-motion={reduceMotion}>
-      <PortfolioRoutes enabled={!reduceMotion} projects={projects}>
+      <PortfolioRoutes enabled={!reduceMotion} footer={footer}>
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="hero" id="top">
-        <BotanicalPhoto parallax={!reduceMotion && finePointer} src={`${base}images/hero/beautiful-flowers-seen-humidity-glass.jpg`} />
+        <BotanicalPhoto parallax={!reduceMotion && finePointer} src={assetUrl('images/hero/beautiful-flowers-seen-humidity-glass.jpg')} />
         <div className="hero-nav">
           <a className="monogram" href="#top" aria-label="Maya Berzosa, home">MB.</a>
           <nav aria-label="Main navigation">
             <a href="#work" aria-current={current('work')}>Work</a>
             <a href="#about" aria-current={current('about')}>About</a>
-            <OptionalLink href={destinations.resume}>Resume</OptionalLink>
+            <Link to="/resume">Resume</Link>
             <a href="#contact" aria-current={current('contact')}>Contact</a>
           </nav>
         </div>
@@ -82,8 +101,9 @@ export default function App() {
           <p className="archive-subtitle">Explorations in Design &amp; Technology</p>
           <div className="archive-grid">
             <p className="archive-intro">A collection of ideas exploring the intersection of human experience, creativity and technology.</p>
-            {concepts.map(concept => <Reveal key={concept.theme}><ConceptFolder concept={concept} projectAvailable={projects.some(project => project.slug === concept.theme)} /></Reveal>)}
+            {projects.map(project => <Reveal key={project.id}><ConceptFolder project={project} /></Reveal>)}
           </div>
+          <Link className="archive-directory" to="/work">Browse the archive <span aria-hidden="true">↗</span></Link>
         </section>
 
         <section className="approach" id="approach" aria-labelledby="approach-heading">
@@ -104,9 +124,9 @@ export default function App() {
         </section>
 
         <section className="about" id="about" aria-labelledby="about-heading">
-          <div className="portraits" aria-hidden="true">
-            <div className="polaroid portrait"><span>Your portrait</span></div>
-            <div className="polaroid lifestyle"><span>Lifestyle photo</span></div>
+          <div className="portraits">
+            <div className="polaroid portrait">{profile.portrait ? <ArchiveImage asset={profile.portrait} fallback={<span>Portrait forthcoming</span>} /> : <span>Portrait forthcoming</span>}</div>
+            <div className="polaroid lifestyle">{profile.lifestyle ? <ArchiveImage asset={profile.lifestyle} fallback={<span>Lifestyle photo forthcoming</span>} /> : <span>Lifestyle photo forthcoming</span>}</div>
           </div>
           <div className="about-copy">
             <p className="eyebrow">Behind the design</p>
@@ -116,7 +136,7 @@ export default function App() {
               <div><dt>Studying</dt><dd>UX Design, DePaul University</dd></div>
               <div><dt>Based in</dt><dd>Chicago, Illinois</dd></div>
             </dl>
-            <span className="about-more" aria-disabled="true">More about me <span aria-hidden="true">↗</span></span>
+            <Link className="about-more" to="/about">More about me <span aria-hidden="true">↗</span></Link>
           </div>
         </section>
 
@@ -125,39 +145,12 @@ export default function App() {
             <p className="eyebrow">Let's connect</p>
             <h2 id="contact-heading">Something in mind? <em>Let's imagine<br />what's possible.</em></h2>
             <p className="body-copy">Open to UX design internships, creative collaborations and meaningful conversations.</p>
-            <OptionalLink href={email} className="contact-button">Get in touch <span aria-hidden="true">↗</span></OptionalLink>
+            <Link to="/contact" className="contact-button">Get in touch <span aria-hidden="true">↗</span></Link>
           </div>
           <Reveal><ContactArt /></Reveal>
         </section>
       </main>
 
-      <footer className="footer">
-        <div className="footer-grid">
-          <div>
-            <a className="footer-name" href="#top">Maya <em>Berzosa.</em></a>
-            <p>UX designer &amp; creative thinker.</p>
-          </div>
-          <nav aria-label="Explore">
-            <h2>Explore</h2>
-            <a href="#work" aria-current={current('work')}>Work</a>
-            <a href="#about" aria-current={current('about')}>About</a>
-            <OptionalLink href={destinations.resume}>Résumé</OptionalLink>
-          </nav>
-          <nav aria-label="Connect">
-            <h2>Connect</h2>
-            <OptionalLink href={destinations.linkedIn}>LinkedIn <span aria-hidden="true">↗</span></OptionalLink>
-            <OptionalLink href={email}>Email <span aria-hidden="true">↗</span></OptionalLink>
-          </nav>
-        </div>
-        <div className="footer-bottom">
-          <small>© 2026 Maya Berzosa</small>
-          <label className="motion-toggle">
-            <input type="checkbox" checked={reduceMotion} disabled={systemReduction} title={systemReduction ? 'Reduced motion is enabled in your system settings' : undefined} onChange={event => changeMotion(event.target.checked)} />
-            <span className="toggle-track" aria-hidden="true" />
-            Reduce motion
-          </label>
-        </div>
-      </footer>
       </PortfolioRoutes>
     </div>
   )
