@@ -7,6 +7,7 @@ import '@fontsource/dm-sans/latin-500.css'
 import '@fontsource/dm-sans/latin-700.css'
 import App from './App'
 import './styles.css'
+import './editorial.css'
 
 const root = document.getElementById('root')
 if (!root) throw new Error('Missing application root')

@@ -1,0 +1,242 @@
+/* Materials and lighting shared by the chapters below the botanical hero. */
+.portfolio {
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23grain)' opacity='.085'/%3E%3C/svg%3E");
+  --botanical-light: url('/images/hero/beautiful-flowers-seen-humidity-glass.jpg');
+  --exhibition-dark: color-mix(in srgb, var(--olive) 60%, #171910);
+  --paper-shadow: color-mix(in srgb, var(--olive) 20%, transparent);
+}
+
+/* An illuminated worktable between the photo and the archive. */
+.creative-desk {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(2.5rem, 5.3vw, 5.5rem);
+  background-color: color-mix(in srgb, var(--wine) 62%, #21131b);
+  background-image: var(--paper-grain);
+  color: var(--cream);
+}
+.creative-desk .desk-statement { text-wrap: initial; }
+.creative-desk .desk-statement em { color: var(--sage); }
+.creative-desk .desk-composition::before {
+  background: color-mix(in srgb, var(--sage) 74%, var(--olive));
+  inset: 13% 3% 9% 7%;
+}
+.creative-desk .desk-paper {
+  border-color: #2327194d;
+  box-shadow: 1px 3px 7px #15160f54;
+}
+.creative-desk .desk-wireframe { color: var(--olive); transform: rotate(6deg); }
+.creative-desk .desk-type { transform: rotate(-9deg); }
+.creative-desk .desk-palette { transform: rotate(-5deg); }
+
+/* Index stock, inset mats, and a distinct still life for each concept. */
+.home-chapters .archive {
+  background-image: var(--paper-grain);
+  padding-block: clamp(3rem, 6vw, 6.5rem) clamp(3.5rem, 7vw, 7rem);
+}
+.home-chapters .archive h2 { font-size: clamp(2.75rem, 5.5vw, 6rem); line-height: .94; }
+.home-chapters .archive-subtitle { letter-spacing: .045em; }
+.home-chapters .archive-lead { max-inline-size: 32rem; }
+.home-chapters .archive-lead .archive-intro { line-height: 1.65; }
+.folder { --stock-corner: .28rem; }
+.folder--venus, .project-visual.folder--venus {
+  --plate-ink: color-mix(in srgb, var(--cream) 78%, var(--ochre));
+  --phone-angle: 10deg;
+}
+.folder--care, .project-visual.folder--care {
+  --folder: color-mix(in srgb, var(--sage) 68%, var(--olive));
+  --panel: color-mix(in srgb, var(--sage) 66%, var(--cream));
+  --plate-ink: var(--olive);
+  --phone-angle: -8deg;
+  color: #1b2414;
+}
+.folder--orbit, .project-visual.folder--orbit {
+  --plate-ink: color-mix(in srgb, var(--cream) 80%, var(--ochre));
+  --phone-angle: 9deg;
+}
+.folder-tab {
+  width: fit-content;
+  min-width: 42%;
+  max-width: 100%;
+  position: relative;
+  border-radius: var(--stock-corner) .95rem 0 0;
+  padding-inline-end: var(--space-5);
+  background-image: var(--paper-grain);
+  letter-spacing: .035em;
+}
+.folder-body {
+  border-radius: 0 var(--stock-corner) var(--stock-corner) var(--stock-corner);
+  background-image: var(--paper-grain);
+  box-shadow: 1px 3px 8px var(--paper-shadow);
+}
+.folder:has(a.concept-link:focus-visible) { border-radius: var(--stock-corner); }
+.folder-art {
+  border-radius: .13rem;
+  background-color: var(--panel);
+  background-image: var(--paper-grain);
+  outline: 1px solid #1c201638;
+  outline-offset: -1px;
+}
+.concept-still-life { position: relative; isolation: isolate; width: 100%; height: 100%; overflow: hidden; }
+.concept-still-life::before {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  border: 1px solid currentColor;
+  color: var(--plate-ink);
+  opacity: .32;
+}
+.project-plate {
+  position: absolute;
+  width: 58%;
+  height: 89%;
+  left: 6%;
+  top: 5%;
+  color: var(--plate-ink);
+  opacity: .85;
+}
+.plate-venus { transform: rotate(-9deg); }
+.plate-care {
+  left: 8%;
+  width: 53%;
+  height: 71%;
+  top: 13%;
+  color: var(--olive);
+  background-color: var(--cream);
+  background-image: var(--paper-grain);
+  border: 1px solid #343d2445;
+  box-shadow: 1px 3px 6px var(--paper-shadow);
+  transform: rotate(-7deg);
+}
+.plate-orbit { width: 64%; left: 3%; transform: rotate(-12deg); }
+.concept-still-life .concept-phone {
+  position: absolute;
+  z-index: 1;
+  left: 68%;
+  top: 50%;
+  width: 22%;
+  border: 1px solid #343d2473;
+  background-image: var(--paper-grain);
+  transform: translate(-50%, -50%) rotate(var(--phone-angle, 7deg));
+  box-shadow: 1px 3px 7px #17191042;
+}
+.folder--care .concept-still-life .concept-phone { left: 72%; }
+.folder--orbit .concept-still-life .concept-phone { left: 71%; width: 20%; }
+.concept-still-life .concept-phone span { font-size: clamp(.65rem, 3.6cqw, 1.4rem); }
+.folder h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.55rem, 2.4vw, 2.3rem);
+}
+.folder-status { font-size: var(--text-meta); }
+.folder .concept-link { text-underline-offset: .2em; }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .portfolio[data-reduce-motion="false"] .folder:is(:hover, :focus-within) .concept-still-life .concept-phone {
+    transform: translate(-50%, -53%) rotate(calc(var(--phone-angle, 7deg) - 3deg)) scale(1.025);
+  }
+}
+
+/* Process objects share a lit surface, with different scale across the spread. */
+.home-chapters .archive + .approach { padding-block: clamp(2.5rem, 6vw, 5.75rem); background-image: var(--paper-grain); }
+.home-chapters .archive + .approach::before { display: none; }
+.approach { background-color: color-mix(in srgb, var(--board) 73%, var(--cream)); }
+.approach h2 { font-size: clamp(2.55rem, 4.5vw, 5.1rem); }
+.process-art {
+  background-color: var(--board);
+  background-image: var(--paper-grain);
+  border-radius: .15rem;
+  outline: 1px solid #343d2438;
+  outline-offset: -1px;
+}
+.notebook, .wireframe, .palette, .process-phone {
+  background-image: var(--paper-grain);
+  box-shadow: 1px 3px 6px var(--paper-shadow);
+}
+.notebook, .wireframe, .palette { border-radius: 2px; }
+.notebook:first-child { border-left: 3px double #343d246b; }
+.notebook:nth-child(2) { transform: rotate(2deg); }
+.process-art--experiment .wireframe { transform: rotate(-5deg); }
+.process-art--experiment .palette { transform: rotate(5deg); }
+.process-art--refine .process-phone:first-child { transform: rotate(-5deg); }
+.process-art--refine .process-phone:last-child { transform: rotate(6deg); }
+
+/* Mounted prints and a final quiet contact spread. */
+.home-chapters .about {
+  background-color: var(--olive);
+  background-image: var(--paper-grain);
+  color: var(--cream);
+}
+.home-chapters .about::before { background: var(--olive); }
+.about .eyebrow, .about h2 em { color: var(--sage); }
+.about-more { color: var(--cream); text-decoration: underline; text-underline-offset: .22em; }
+.about dl, .about dl div { border-color: #f5ede34d; }
+.polaroid {
+  background-image: var(--paper-grain);
+  box-shadow: 1px 4px 8px #1719104d;
+}
+.polaroid span {
+  align-items: end;
+  padding-block: var(--space-2);
+  background-image: var(--botanical-light);
+  background-blend-mode: multiply;
+  background-color: #343d24c4;
+  background-position: 43% 40%;
+  text-shadow: 0 1px 2px #171910;
+  background-size: cover;
+}
+.portrait span { padding-inline-end: 20%; }
+.lifestyle span { background-position: 74% 74%; }
+.contact { background-image: var(--paper-grain); }
+.contact-art {
+  background-color: transparent;
+  overflow: visible;
+}
+.contact-board, .type-card, .contact-art .swatches--paper {
+  background-image: var(--paper-grain);
+  border-radius: .15rem;
+  box-shadow: 1px 3px 6px var(--paper-shadow);
+}
+.footer {
+  background-color: var(--exhibition-dark);
+  background-image: var(--paper-grain);
+}
+.footer-name { font-size: clamp(1.95rem, 3.7vw, 3.7rem); }
+.archive-page { background-image: var(--paper-grain); }
+.archive-page-heading { border-bottom: 1px solid #343d2438; padding-block-end: var(--space-4); }
+.project-intro .archive-page-heading { border-bottom: 0; padding-block-end: 0; }
+
+@media (min-width: 64rem) {
+  .home-chapters .archive-grid { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); column-gap: clamp(2rem, 5vw, 5rem); }
+  .home-chapters .archive-grid > :nth-child(3) { margin-block-start: -3.25rem; }
+  .home-chapters .archive-grid > :nth-child(4) { width: 85%; margin-inline-start: auto; margin-block-start: 1.5rem; }
+  .home-chapters .archive-grid > :nth-child(2) .folder-art { aspect-ratio: 1.43; }
+  .home-chapters .archive-grid > :nth-child(3) .folder-art { aspect-ratio: 1.55; }
+  .home-chapters .archive-grid > :nth-child(4) .folder-art { aspect-ratio: 1.65; }
+
+  .phases { grid-template-columns: minmax(0, 1.13fr) minmax(0, .87fr); gap: var(--space-5) clamp(1.75rem, 5vw, 5rem); }
+  .phase { grid-template-rows: auto auto; gap: var(--space-3); }
+  .phase:first-child { grid-row: span 2; }
+  .phase:first-child .process-art { aspect-ratio: 1.22; }
+  .phase:not(:first-child) { grid-template-columns: minmax(0, .91fr) minmax(0, 1.09fr); align-items: center; }
+  .phase:not(:first-child) .phase-description { font-size: 1rem; }
+  .about { grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: clamp(2rem, 6vw, 6rem); }
+  .about .portraits { width: min(100%, 32rem); }
+  .contact-art { width: min(100%, 24rem); }
+}
+@media (max-width: 48rem) {
+  .creative-desk { padding-block: var(--space-6) var(--space-5); }
+  .creative-desk .desk-statement { text-wrap: balance; }
+  .creative-desk .desk-wireframe { transform: rotate(-6deg); }
+  .creative-desk .desk-type { transform: rotate(10deg); }
+  .creative-desk .desk-palette { transform: rotate(-4deg); }
+  .home-chapters .archive { padding-block: var(--space-6) var(--space-7); }
+  .home-chapters .archive-grid { row-gap: var(--space-5); }
+  .home-chapters .folder--venus .folder-art { aspect-ratio: 1.38; }
+  .home-chapters .folder--care .folder-art { aspect-ratio: 1.55; }
+  .home-chapters .folder--orbit .folder-art { aspect-ratio: 1.65; }
+  .home-chapters .concept-still-life .concept-phone { width: 24%; }
+  .home-chapters .folder--orbit .concept-still-life .concept-phone { width: 21%; }
+  .phase .process-art { width: min(100%, 21rem); }
+  .phase:nth-child(2) .process-art { margin-inline-start: auto; width: min(91%, 19rem); }
+  .phase:nth-child(3) .process-art { width: min(94%, 19rem); }
+}
