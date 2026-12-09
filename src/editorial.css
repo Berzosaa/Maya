@@ -201,6 +201,7 @@
   background-image: var(--paper-grain);
 }
 .footer-name { font-size: clamp(1.95rem, 3.7vw, 3.7rem); }
+.footer-monogram { display: block; margin-bottom: var(--space-2); }
 .archive-page { background-image: var(--paper-grain); }
 .archive-page-heading { border-bottom: 1px solid #343d2438; padding-block-end: var(--space-4); }
 .project-intro .archive-page-heading { border-bottom: 0; padding-block-end: 0; }

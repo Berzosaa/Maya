@@ -49,7 +49,7 @@ export default function App() {
       <footer className="footer">
         <div className="footer-grid">
           <div>
-            <a className="footer-name" href="#/">Maya <em>Berzosa.</em></a>
+            <a className="footer-name" href="#/"><span className="monogram footer-monogram" aria-hidden="true">MB.</span>Maya <em>Berzosa.</em></a>
             <p>UX design student at DePaul University.</p>
           </div>
           <nav aria-label="Explore">
