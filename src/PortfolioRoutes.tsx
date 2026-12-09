@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { MotionConfig, motion } from 'framer-motion'
 import { HashRouter, NavLink, matchPath, useLocation, useNavigationType } from 'react-router'
+import { SiteNavigation } from './SiteNavigation'
 import { ease, MotionEnabled } from './PortfolioMotion'
 import { MissingPage, ProfilePage, ProjectView, StudioPage, WorkPage } from './ArchiveContent'
 import { experiments, projects, studioNotes } from './archiveData'
@@ -88,7 +89,7 @@ function Pages({ home, enabled }: { home: ReactNode; enabled: boolean }) {
         <a className="skip-link" href={`#${location.pathname}?section=main`}>Skip to content</a>
         <header className="archive-nav">
           <NavLink className="monogram" to="/" aria-label="Maya Berzosa, home">MB.</NavLink>
-          <nav aria-label="Main navigation">{navigationLinks.map(([path, label]) => <NavLink key={path} to={path} end={path !== '/playground' && path !== '/studio-notes'}>{label}</NavLink>)}</nav>
+          <SiteNavigation>{navigationLinks.map(([path, label]) => <NavLink key={path} to={path} end={path !== '/playground' && path !== '/studio-notes'}>{label}</NavLink>)}</SiteNavigation>
         </header>
         <main className="archive-page" id="main" ref={main} tabIndex={-1}>{getPage(location.pathname)}</main>
       </>}

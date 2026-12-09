@@ -339,3 +339,103 @@ img[data-loading="true"] { position: absolute; visibility: hidden; width: 1px; h
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-grid > div:first-child { grid-column: 1 / -1; }
 }
+
+.site-menu { display: contents; }
+.menu-toggle { display: none; }
+.site-arrow svg { display: inline-block; width: .85em; height: .85em; vertical-align: -.11em; }
+
+@media (max-width: 48rem) {
+  .portfolio {
+    --section-space: clamp(2rem, 6vw, 2.75rem);
+    --text-section: clamp(1.9rem, 1.4rem + 2.8vw, 3rem);
+    --text-subhead: clamp(1.55rem, 1.25rem + 1.5vw, 2.05rem);
+  }
+
+  .hero-nav, .archive-nav { position: relative; z-index: 2; padding-block: var(--space-2); }
+  .site-menu { display: block; }
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid currentColor;
+    border-radius: var(--space-2);
+    cursor: pointer;
+  }
+  .menu-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .site-menu .site-menu-links {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-end: var(--gutter);
+    display: grid;
+    width: min(15rem, calc(100% - 2 * var(--gutter)));
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+    padding: var(--space-2);
+    gap: 0;
+    border: 1px solid #343d2460;
+    border-radius: var(--space-3);
+    background: var(--cream);
+    color: var(--olive);
+    box-shadow: 0 8px 20px #26291b26;
+    text-align: start;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .site-menu[data-open="true"] .site-menu-links { opacity: 1; visibility: visible; pointer-events: auto; }
+  .site-menu-links a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--space-3);
+    font-size: var(--text-nav);
+    border-radius: var(--space-1);
+  }
+  .site-menu-links a:is(:focus-visible, [aria-current]) { background: var(--board); color: var(--olive); }
+  .hero-nav .site-menu-links a::after { display: none; }
+  .menu-toggle path { transform-box: fill-box; transform-origin: center; }
+  .site-menu[data-open="true"] .menu-toggle path:first-child { transform: translateY(6px) rotate(45deg); }
+  .site-menu[data-open="true"] .menu-toggle path:nth-child(2) { opacity: 0; }
+  .site-menu[data-open="true"] .menu-toggle path:last-child { transform: translateY(-6px) rotate(-45deg); }
+
+  .project-intro h1 { font-size: clamp(2.15rem, 1.55rem + 2.9vw, 3.6rem); }
+  .archive-subtitle, .approach h2, .archive-page-heading { margin-bottom: var(--space-4); }
+  .phase { padding-block: var(--space-3); }
+  .phase .process-art { width: min(100%, 17rem); }
+  .contact-art { width: min(100%, 15rem); }
+
+  .portraits {
+    display: grid;
+    width: min(100%, 18rem);
+    aspect-ratio: auto;
+    padding: var(--space-2) var(--space-3) var(--space-3);
+  }
+  .portraits .polaroid { position: relative; inset: auto; grid-area: 1 / 1; align-self: start; }
+  .portraits .portrait { width: 59%; justify-self: start; margin-inline-start: 5%; }
+  .portraits .lifestyle { width: 39%; justify-self: end; margin: 36% 7% 0 0; }
+  .about-copy { min-width: 0; }
+  .about dl div { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); }
+
+  .footer { padding-block: var(--space-5) var(--space-4); }
+  .footer-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-3); margin-bottom: var(--space-4); }
+  .footer-grid > div:first-child { grid-column: 1 / -1; }
+  .footer nav { display: grid; gap: 0 var(--space-2); align-content: start; }
+  .footer nav[aria-label="Explore"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer nav h2 { grid-column: 1 / -1; margin: 0; }
+  .footer nav a { display: flex; gap: .2em; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
+  .footer-bottom { padding-top: var(--space-2); }
+  .motion-toggle { min-height: 44px; }
+}
+
+@media (max-width: 48rem) and (prefers-reduced-motion: no-preference) {
+  .portfolio[data-reduce-motion="false"] .site-menu-links {
+    transform: translateY(-.4rem);
+    transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
+  }
+  .portfolio[data-reduce-motion="false"] .site-menu[data-open="true"] .site-menu-links {
+    transform: none;
+    transition-delay: 0s;
+  }
+  .portfolio[data-reduce-motion="false"] .menu-toggle path { transition: transform .18s ease, opacity .18s ease; }
+}

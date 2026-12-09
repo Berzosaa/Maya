@@ -1,3 +1,4 @@
+import { ArrowIcon } from './ArrowIcon'
 import { Link } from 'react-router'
 
 import { ArchiveImage } from './ArchiveImage'
@@ -29,7 +30,7 @@ export function ConceptFolder({ project }: { project: Project }) {
         <h3>{project.title}</h3>
         <p className="folder-status">{project.status}</p>
         <Link className="concept-link" to={`/projects/${project.slug}`} aria-label={`View concept: ${project.name}, ${project.title}`}>
-          View concept <span aria-hidden="true">↗</span>
+          View concept <ArrowIcon />
         </Link>
       </div>
     </article>

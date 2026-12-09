@@ -1,3 +1,4 @@
+import { ArrowIcon } from './ArrowIcon'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { assetUrl, experiments, profile, projects, studioNotes, studySections, type Asset, type Entry, type Project, type StudioEntry } from './archiveData'
@@ -61,13 +62,13 @@ export function ProjectView({ project, full }: { project: Project; full: boolean
   const completeSections = studySections.filter(([key]) => hasContent(project.study?.[key]))
   const hasStudy = completeSections.length > 0 || !!project.gallery?.length || !!project.prototypes?.length
   return <>
-    <Link className="archive-back" to={full ? `/projects/${project.slug}` : '/work'}>← {full ? 'Project quick view' : 'The creative archive'}</Link>
+    <Link className="archive-back" to={full ? `/projects/${project.slug}` : '/work'}><ArrowIcon direction="left" /> {full ? 'Project quick view' : 'The creative archive'}</Link>
     <div className="project-intro">
       <div className="project-intro-copy">
         <PageHeading title={project.title} kicker={`${project.name} · ${project.status}`} description={project.description} />
         <Details preview={preview} fields={full ? [...fields, ['Category', project.category], ['Team', project.team], ['Timeline', project.timeline], ['Tools', project.tools?.join(', ')]] : fields} />
         {project.status !== 'Case study ready' && !full && <p className="project-note">This project is currently in development. I'll be documenting my process here as the project progresses.</p>}
-        {!full && <Link className="archive-action" to={studyPath}>View case study <span aria-hidden="true">↗</span></Link>}
+        {!full && <Link className="archive-action" to={studyPath}>View case study <ArrowIcon /></Link>}
       </div>
       <figure className={`project-visual folder--${project.theme}`}>
         <ProjectArtwork project={project} />
@@ -100,13 +101,13 @@ export function StudioPage({ notes, entry }: { notes: boolean; entry?: StudioEnt
   const name = notes ? 'Studio Notes' : 'Playground'
   const entries = notes ? studioNotes : experiments
   if (entry) return <>
-    <Link className="archive-back" to={path}>← {name}</Link>
+    <Link className="archive-back" to={path}><ArrowIcon direction="left" /> {name}</Link>
     <PageHeading title={entry.title} kicker={name} description={entry.summary} />
     <section className="archive-entry">{entry.content && hasContent(entry.content) ? <EntryBody entry={entry.content} /> : <p className="archive-empty">This entry is in development.</p>}</section>
   </>
   return <>
     <PageHeading title={name} />
-    <Link className="archive-back" to={notes ? '/playground' : '/studio-notes'}>{notes ? 'Explore the Playground' : 'Read Studio Notes'} →</Link>
+    <Link className="archive-back" to={notes ? '/playground' : '/studio-notes'}>{notes ? 'Explore the Playground' : 'Read Studio Notes'} <ArrowIcon direction="right" /></Link>
     {entries.length ? <ul className="archive-list">{entries.map(item => <li key={item.slug}><Link to={`${path}/${item.slug}`}>{item.title}</Link>{item.summary && <p>{item.summary}</p>}</li>)}</ul>
       : <p className="archive-empty">{notes ? 'A lot of my inspiration comes from things that weren\'t necessarily created with digital design in mind. This is where I document those observations and explore how they might influence my own work.' : 'Sometimes an idea is interesting enough to explore without knowing what it will eventually become. The playground gives me somewhere to work through those ideas without the expectations of a finished project.'}</p>}
   </>
@@ -126,7 +127,7 @@ export function ProfilePage({ page }: { page: 'about' | 'resume' | 'contact' }) 
   return <>
     <PageHeading title="Let's connect." description="I'm currently looking for an internship where I can apply what I've been learning at DePaul to design problems outside the classroom." />
     {profile.email && <a className="archive-action" href={`mailto:${profile.email}`}>Email Maya</a>}
-    {profile.linkedin && <a className="archive-action" href={profile.linkedin}>LinkedIn ↗</a>}
+    {profile.linkedin && <a className="archive-action" href={profile.linkedin}>LinkedIn <ArrowIcon /></a>}
     {!profile.email && !profile.linkedin && <p className="archive-empty">Direct contact details will be added here.</p>}
   </>
 }

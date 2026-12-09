@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { BotanicalPhoto, Reveal } from './PortfolioMotion'
 import { Link } from 'react-router'
+import { SiteNavigation } from './SiteNavigation'
+import { ArrowIcon } from './ArrowIcon'
 import { PortfolioRoutes } from './PortfolioRoutes'
 import { ArchiveImage } from './ArchiveImage'
 import { assetUrl, profile, projects } from './archiveData'
@@ -59,8 +61,8 @@ export default function App() {
           </nav>
           <nav aria-label="Connect">
             <h2>Connect</h2>
-            {profile.linkedin && <a href={profile.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>}
-            <Link to="/contact">Contact <span aria-hidden="true">↗</span></Link>
+            {profile.linkedin && <a href={profile.linkedin}>LinkedIn <ArrowIcon /></a>}
+            <Link to="/contact">Contact <ArrowIcon /></Link>
           </nav>
         </div>
         <div className="footer-bottom">
@@ -82,17 +84,17 @@ export default function App() {
         <BotanicalPhoto parallax={!reduceMotion && finePointer} src={assetUrl('images/hero/beautiful-flowers-seen-humidity-glass.jpg')} />
         <div className="hero-nav">
           <a className="monogram" href="#top" aria-label="Maya Berzosa, home">MB.</a>
-          <nav aria-label="Main navigation">
+          <SiteNavigation>
             <a href="#work" aria-current={current('work')}>Work</a>
             <a href="#about" aria-current={current('about')}>About</a>
             <Link to="/resume">Resume</Link>
             <a href="#contact" aria-current={current('contact')}>Contact</a>
-          </nav>
+          </SiteNavigation>
         </div>
         <p className="hero-discipline">Design &amp; Creative Technology</p>
         <h1><em>Maya</em><span>Berzosa</span></h1>
         <p className="hero-purpose">Grounded in purpose<br />Guided by imagination</p>
-        <a className="hero-explore" href="#work">Explore <span aria-hidden="true">↓</span></a>
+        <a className="hero-explore" href="#work">Explore <ArrowIcon direction="down" /></a>
       </header>
 
       <main id="main" tabIndex={-1}>
@@ -102,7 +104,7 @@ export default function App() {
           <div className="archive-grid">
             <div className="archive-lead">
               <p className="archive-intro">This archive documents my development as a designer through the projects I've taken on during my time at DePaul. Each project reflects my understanding of design at a different point in my education.</p>
-              <Link className="archive-directory" to="/work">Browse the archive <span aria-hidden="true">↗</span></Link>
+              <Link className="archive-directory" to="/work">Browse the archive <ArrowIcon /></Link>
             </div>
             {projects.map(project => <Reveal key={project.id}><ConceptFolder project={project} /></Reveal>)}
           </div>
@@ -139,7 +141,7 @@ export default function App() {
               <div><dt>Studying</dt><dd>UX Design, DePaul University</dd></div>
               <div><dt>Based in</dt><dd>Chicago, Illinois</dd></div>
             </dl>
-            <Link className="about-more" to="/about">More about me <span aria-hidden="true">↗</span></Link>
+            <Link className="about-more" to="/about">More about me <ArrowIcon /></Link>
           </div>
         </section>
 
@@ -148,7 +150,7 @@ export default function App() {
             <p className="eyebrow">Let's connect</p>
             <h2 id="contact-heading">Something in mind? <em>Let's imagine what's possible.</em></h2>
             <p className="body-copy">I'm currently looking for an internship where I can apply what I've been learning at DePaul to design problems outside the classroom.</p>
-            <Link to="/contact" className="contact-button">Get in touch <span aria-hidden="true">↗</span></Link>
+            <Link to="/contact" className="contact-button">Get in touch <ArrowIcon /></Link>
           </div>
           <Reveal><ContactArt /></Reveal>
         </section>
