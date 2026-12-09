@@ -47,9 +47,9 @@ export type Project = {
 }
 
 export const projects: Project[] = [
-  { id: '01', slug: 'venus', name: 'VENUS', title: 'Period tracking', status: 'Exploring', theme: 'venus' },
-  { id: '02', slug: 'daily-care', name: 'Daily care', title: 'Medication reminders', status: 'Exploring', theme: 'care' },
-  { id: '03', slug: 'orbit', name: 'Orbit', title: 'Astrology & discovery', status: 'Exploring', theme: 'orbit' },
+  { id: '01', slug: 'venus', name: 'VENUS', title: 'PMDD & Menstrual Health', status: 'Exploring', theme: 'venus' },
+  { id: '02', slug: 'daily-care', name: 'Daily care', title: 'Medication Management', status: 'Exploring', theme: 'care' },
+  { id: '03', slug: 'orbit', name: 'Orbit', title: 'Astrology & Self-Discovery', status: 'Exploring', theme: 'orbit' },
 ]
 
 export type StudioEntry = { slug: string; title: string; summary?: string; content?: Entry }

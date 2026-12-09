@@ -47,7 +47,7 @@
   --folder: color-mix(in srgb, var(--sage) 68%, var(--olive));
   --panel: color-mix(in srgb, var(--sage) 66%, var(--cream));
   --plate-ink: var(--olive);
-  --phone-angle: -8deg;
+  --phone-angle: 9deg;
   color: #1b2414;
 }
 .folder--orbit, .project-visual.folder--orbit {
