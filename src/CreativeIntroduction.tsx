@@ -4,11 +4,9 @@ import { studioPalette, type Asset } from './archiveData'
 import './creativeDesk.css'
 
 const deskDetails = {
-  sketchbook: { title: 'Sketchbook', description: 'I use sketches to get an idea out of my head before I decide how it should work.', placeholder: 'Sketchbook pages will go here.' },
   palette: { title: 'Color studies', description: 'These are colors from the portfolio palette. I use them to see which parts of a composition draw attention first.', placeholder: 'Earlier palette experiments will go here.' },
   type: { title: 'Typography experiments', description: 'This specimen uses the serif and sans-serif from the portfolio so I can compare how they read at different sizes.', placeholder: 'More type specimens will go here.' },
   wireframe: { title: 'Wireframe explorations', description: 'The drawing on the desk is a layout study. It gives me a way to think about the order of a page before adding details.', placeholder: 'Project wireframes will go here.' },
-  notes: { title: 'Field notes', description: 'I want a place to keep track of details I notice away from the screen.', placeholder: 'Field notes will go here.' },
 }
 type DeskArtifact = keyof typeof deskDetails
 
@@ -32,25 +30,24 @@ function Wireframe() {
 }
 
 export function CreativeIntroduction() {
-  const [selected, setSelected] = useState<DeskArtifact>('sketchbook')
+  const [selected, setSelected] = useState<DeskArtifact>('type')
   const dialog = useRef<HTMLDialogElement>(null)
   const returnFocus = useRef<HTMLButtonElement>(null)
   const item = deskDetails[selected]
-  const artifactButton = (id: DeskArtifact, visible = false) =>
-    <button type="button" className={visible ? 'desk-extra' : 'desk-artifact-hit'} aria-haspopup="dialog"
+  const artifactButton = (id: DeskArtifact) =>
+    <button type="button" className="desk-artifact-hit" aria-haspopup="dialog"
       onClick={event => {
         returnFocus.current = event.currentTarget
         setSelected(id)
         dialog.current?.showModal()
       }}>
-      <span className={visible ? undefined : 'sr-only'}>{deskDetails[id].title}</span>
+      <span className="sr-only">{deskDetails[id].title}</span>
     </button>
 
   return (
     <section className="creative-desk" aria-labelledby="creative-introduction">
       <div className="desk-copy">
         <h2 className="desk-statement" id="creative-introduction">The way <em>I see design.</em></h2>
-        <div className="desk-extras">{artifactButton('sketchbook', true)}{artifactButton('notes', true)}</div>
       </div>
 
       <div className="desk-composition">
