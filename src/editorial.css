@@ -1,8 +1,8 @@
 /* Materials and lighting shared by the chapters below the botanical hero. */
 .portfolio {
-  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23grain)' opacity='.085'/%3E%3C/svg%3E");
-  --botanical-light: url('/images/hero/beautiful-flowers-seen-humidity-glass.jpg');
-  --paper-shadow: color-mix(in srgb, var(--olive) 20%, transparent);
+  --ivory-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23grain)' opacity='.085'/%3E%3C/svg%3E");
+  --botanical-light: url('/images/hero/hero2.jpg');
+  --ivory-shadow: color-mix(in srgb, var(--chestnut) 20%, transparent);
 }
 
 /* An illuminated worktable between the photo and the archive. */
@@ -10,26 +10,26 @@
   position: relative;
   isolation: isolate;
   padding-block: clamp(2.5rem, 5.3vw, 5.5rem);
-  background-color: var(--surface-brand);
-  color: var(--paper);
+  background-color: var(--surface-secondary);
+  color: var(--text-primary);
 }
 .creative-desk .desk-statement { text-wrap: initial; }
-.creative-desk .desk-statement em { color: var(--paper); }
+.creative-desk .desk-statement em { color: var(--chestnut); }
 .creative-desk .desk-composition::before {
   background: var(--olive);
   inset: 13% 3% 9% 7%;
 }
 .creative-desk .desk-paper {
-  border-color: #2113194d;
-  box-shadow: 1px 3px 7px #21131954;
+  border-color: #5932134d;
+  box-shadow: 1px 3px 7px #59321354;
 }
-.creative-desk .desk-wireframe { color: var(--olive); transform: rotate(6deg); }
+.creative-desk .desk-wireframe { color: var(--chestnut); transform: rotate(6deg); }
 .creative-desk .desk-type { transform: rotate(-9deg); }
 .creative-desk .desk-palette { transform: rotate(-5deg); }
 
 /* Index stock, inset mats, and a distinct still life for each concept. */
 .home-chapters .archive {
-  background-image: var(--paper-grain);
+  background-image: var(--ivory-grain);
   padding-block: clamp(3rem, 6vw, 6.5rem) clamp(3.5rem, 7vw, 7rem);
 }
 .home-chapters .archive h2 { font-size: clamp(2.75rem, 5.5vw, 6rem); line-height: .94; }
@@ -38,15 +38,15 @@
 .home-chapters .archive-lead .archive-intro { line-height: 1.65; }
 .folder { --stock-corner: .28rem; }
 .folder--venus, .project-visual.folder--venus {
-  --plate-ink: var(--chartreuse);
+  --plate-ink: var(--chestnut);
   --phone-angle: 10deg;
 }
 .folder--care, .project-visual.folder--care {
-  --plate-ink: var(--olive);
+  --plate-ink: var(--chestnut);
   --phone-angle: 9deg;
 }
 .folder--orbit, .project-visual.folder--orbit {
-  --plate-ink: var(--chartreuse);
+  --plate-ink: var(--ivory);
   --phone-angle: 9deg;
 }
 .folder-tab {
@@ -60,13 +60,13 @@
 }
 .folder-body {
   border-radius: 0 var(--stock-corner) var(--stock-corner) var(--stock-corner);
-  box-shadow: 1px 3px 8px var(--paper-shadow);
+  box-shadow: 1px 3px 8px var(--ivory-shadow);
 }
 .folder:has(a.concept-link:focus-visible) { border-radius: var(--stock-corner); }
 .folder-art {
   border-radius: .13rem;
   background-color: var(--panel);
-  outline: 1px solid #21131938;
+  outline: 1px solid #59321338;
   outline-offset: -1px;
 }
 .concept-still-life { position: relative; isolation: isolate; width: 100%; height: 100%; overflow: hidden; }
@@ -94,13 +94,15 @@
   height: 71%;
   top: 13%;
   color: var(--olive);
-  background-color: var(--paper);
-  background-image: var(--paper-grain);
-  border: 1px solid #21131945;
-  box-shadow: 1px 3px 6px var(--paper-shadow);
+  background-color: var(--ivory);
+  background-image: var(--ivory-grain);
+  border: 1px solid #59321345;
+  box-shadow: 1px 3px 6px var(--ivory-shadow);
   transform: rotate(-7deg);
 }
-.plate-orbit .orbit-star { color: var(--paper); }
+.plate-orbit .orbit-star { color: var(--ivory); }
+.plate-orbit .orbit-track { color: var(--olive); }
+.plate-orbit .orbit-center { color: var(--terracotta); }
 .plate-orbit { width: 64%; left: 3%; transform: rotate(-12deg); }
 .concept-still-life .concept-phone {
   position: absolute;
@@ -108,17 +110,17 @@
   left: 68%;
   top: 50%;
   width: 22%;
-  border: 1px solid #21131973;
-  background-image: var(--paper-grain);
+  border: 1px solid #59321373;
+  background-image: var(--ivory-grain);
   transform: translate(-50%, -50%) rotate(var(--phone-angle, 7deg));
-  box-shadow: 1px 3px 7px #21131942;
+  box-shadow: 1px 3px 7px #59321342;
 }
 .folder--care .concept-still-life .concept-phone { left: 72%; }
 .folder--orbit .concept-still-life .concept-phone { left: 71%; width: 20%; }
 .concept-still-life .concept-phone span { font-size: clamp(.65rem, 3.6cqw, 1.4rem); }
 .folder h3 {
   font-family: var(--serif);
-  font-weight: 600;
+  font-weight: 400;
   font-size: clamp(1.55rem, 2.4vw, 2.3rem);
 }
 .folder-status { font-size: var(--text-meta); }
@@ -130,23 +132,23 @@
 }
 
 /* Process objects share a lit surface, with different scale across the spread. */
-.home-chapters .archive + .approach { padding-block: clamp(2.5rem, 6vw, 5.75rem); background-image: var(--paper-grain); }
+.home-chapters .archive + .approach { padding-block: clamp(2.5rem, 6vw, 5.75rem); background-image: var(--ivory-grain); }
 .home-chapters .archive + .approach::before { display: none; }
-.approach { background-color: var(--paper); }
+.approach { background-color: var(--almond); }
 .approach h2 { font-size: clamp(2.55rem, 4.5vw, 5.1rem); }
 .process-art {
-  background-color: var(--paper);
-  background-image: var(--paper-grain);
+  background-color: var(--ivory);
+  background-image: var(--ivory-grain);
   border-radius: .15rem;
-  outline: 1px solid #21131938;
+  outline: 1px solid #59321338;
   outline-offset: -1px;
 }
 .notebook, .wireframe, .palette, .process-phone {
-  background-image: var(--paper-grain);
-  box-shadow: 1px 3px 6px var(--paper-shadow);
+  background-image: var(--ivory-grain);
+  box-shadow: 1px 3px 6px var(--ivory-shadow);
 }
 .notebook, .wireframe, .palette { border-radius: 2px; }
-.notebook:first-child { border-left: 3px double #2113196b; }
+.notebook:first-child { border-left: 3px double #5932136b; }
 .notebook:nth-child(2) { transform: rotate(2deg); }
 .process-art--experiment .wireframe { transform: rotate(-5deg); }
 .process-art--experiment .palette { transform: rotate(5deg); }
@@ -155,48 +157,49 @@
 
 /* Mounted prints and a final quiet contact spread. */
 .home-chapters .about {
-  background-color: var(--surface-botanical);
-  color: var(--text-on-dark);
+  background-color: var(--ivory);
+  color: var(--text-primary);
 }
-.home-chapters .about::before { background: var(--surface-botanical); }
-.about .eyebrow, .about h2 em { color: var(--paper); }
-.about-more { color: var(--paper); text-decoration: underline; text-underline-offset: .22em; }
-.about dl, .about dl div { border-color: #f2ece34d; }
+.home-chapters .about::before { background: var(--ivory); }
+.about .eyebrow, .about h2 em { color: var(--chestnut); }
+.about-more { color: var(--chestnut); text-decoration: underline; text-underline-offset: .22em; }
+.about dl, .about dl div { border-color: var(--border-subtle); }
 .polaroid {
-  background-image: var(--paper-grain);
-  box-shadow: 1px 4px 8px #2113194d;
+  background-image: var(--ivory-grain);
+  box-shadow: 1px 4px 8px #5932134d;
 }
 .polaroid span {
   align-items: end;
   padding-block: var(--space-2);
   background-image: var(--botanical-light);
   background-blend-mode: multiply;
-  background-color: #211319c4;
+  background-color: #593213c4;
+  filter: sepia(.18);
   background-position: 43% 40%;
-  text-shadow: 0 1px 2px #211319;
+  text-shadow: 0 1px 2px #593213;
   background-size: cover;
 }
 .portrait span { padding-inline-end: 20%; }
 .lifestyle span { background-position: 74% 74%; }
-.contact { background-image: var(--paper-grain); }
+.contact { background-image: var(--ivory-grain); }
 .contact-art .type-card { background-image: none; }
-.contact-art .swatches i:nth-child(2) { background: var(--olive); }
-.contact-art .swatches i:nth-child(4) { background: var(--chartreuse); }
+.contact-art .swatches i:nth-child(2) { background: var(--almond); }
+.contact-art .swatches i:nth-child(4) { background: var(--chestnut); }
 .contact-art {
   background-color: transparent;
   overflow: visible;
 }
-.contact-board, .type-card, .contact-art .swatches--paper {
-  background-image: var(--paper-grain);
+.contact-board, .type-card, .contact-art .swatches--ivory {
+  background-image: var(--ivory-grain);
   border-radius: .15rem;
-  box-shadow: 1px 3px 6px var(--paper-shadow);
+  box-shadow: 1px 3px 6px var(--ivory-shadow);
 }
 .footer {
   background-color: var(--surface-inverse);
 }
 .footer-name { font-size: clamp(1.95rem, 3.7vw, 3.7rem); }
 .footer-monogram { display: block; margin-bottom: var(--space-2); }
-.archive-page { background-image: var(--paper-grain); }
+.archive-page { background-image: var(--ivory-grain); }
 .archive-page-heading { border-bottom: 1px solid var(--border-subtle); padding-block-end: var(--space-4); }
 .project-intro .archive-page-heading { border-bottom: 0; padding-block-end: 0; }
 

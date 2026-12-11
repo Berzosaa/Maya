@@ -83,7 +83,7 @@ export default function App() {
       <PortfolioRoutes enabled={!reduceMotion} footer={footer}>
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="hero" id="top">
-        <BotanicalPhoto parallax={!reduceMotion && finePointer} src={assetUrl('images/hero/beautiful-flowers-seen-humidity-glass.jpg')} />
+        <BotanicalPhoto parallax={!reduceMotion && finePointer} src={assetUrl('images/hero/hero2.jpg')} />
         <div className="hero-nav">
           <a className="monogram" href="#top" aria-label="Maya Berzosa, home">MB.</a>
           <SiteNavigation>

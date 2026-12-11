@@ -1,6 +1,6 @@
-export const velvetOrchid = [
-  ['Off-white', '#F2ECE3'], ['Blackened plum', '#211319'], ['Deep velvet plum', '#4C1535'],
-  ['Berry wine', '#792341'], ['Botanical olive', '#4B541D'], ['Antique chartreuse', '#9A963B'],
+export const studioPalette = [
+  ['Warm Ivory', '#FFF5EC'], ['Almond Beige', '#E8D3BE'], ['Burnt Terracotta', '#B05215'],
+  ['Muted Olive', '#828866'], ['Rich Chestnut', '#593213'],
 ] as const
 
 export const projectStatuses = ['Exploring', 'In development', 'Case study ready', 'Archived'] as const

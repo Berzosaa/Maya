@@ -1,7 +1,7 @@
 import { useState, type CSSProperties } from 'react'
 
-import { velvetOrchid } from './archiveData'
-const initial = { surface: '#F2ECE3', ink: '#211319', action: '#4C1535', label: '#F2ECE3', type: 'Editorial', style: 'Solid', state: 'Default', radius: 8, spacing: 16 }
+import { studioPalette } from './archiveData'
+const initial = { surface: '#FFF5EC', ink: '#593213', action: '#B05215', label: '#FFF5EC', type: 'Editorial', style: 'Solid', state: 'Default', radius: 8, spacing: 16 }
 
 function luminance(hex: string) {
   return [1, 3, 5].map(offset => parseInt(hex.slice(offset, offset + 2), 16) / 255)
@@ -41,7 +41,7 @@ export function DesignLab() {
             <legend>Semantic colors</legend>
             {([['surface', 'Surface'], ['ink', 'Body text'], ['action', 'Action color'], ['label', 'Solid button text']] as const).map(([key, label]) =>
               <label key={key}>{label}<select value={settings[key]} onChange={event => update(key, event.target.value)}>
-                {velvetOrchid.map(([name, hex]) => <option key={hex} value={hex}>{name} {hex}</option>)}
+                {studioPalette.map(([name, hex]) => <option key={hex} value={hex}>{name} {hex}</option>)}
               </select></label>
             )}
           </fieldset>
