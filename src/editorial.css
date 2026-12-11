@@ -10,7 +10,7 @@
   position: relative;
   isolation: isolate;
   padding-block: clamp(2.5rem, 5.3vw, 5.5rem);
-  background-color: var(--plum);
+  background-color: var(--surface-brand);
   color: var(--paper);
 }
 .creative-desk .desk-statement { text-wrap: initial; }
@@ -122,7 +122,7 @@
   font-size: clamp(1.55rem, 2.4vw, 2.3rem);
 }
 .folder-status { font-size: var(--text-meta); }
-.folder .concept-link { text-underline-offset: .2em; }
+.folder .concept-link { text-decoration: underline; text-underline-offset: .2em; }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   .portfolio[data-reduce-motion="false"] .folder:is(:hover, :focus-within) .concept-still-life .concept-phone {
     transform: translate(-50%, -53%) rotate(calc(var(--phone-angle, 7deg) - 3deg)) scale(1.025);
@@ -155,10 +155,10 @@
 
 /* Mounted prints and a final quiet contact spread. */
 .home-chapters .about {
-  background-color: var(--olive);
-  color: var(--paper);
+  background-color: var(--surface-botanical);
+  color: var(--text-on-dark);
 }
-.home-chapters .about::before { background: var(--olive); }
+.home-chapters .about::before { background: var(--surface-botanical); }
 .about .eyebrow, .about h2 em { color: var(--paper); }
 .about-more { color: var(--paper); text-decoration: underline; text-underline-offset: .22em; }
 .about dl, .about dl div { border-color: #f2ece34d; }
@@ -192,12 +192,12 @@
   box-shadow: 1px 3px 6px var(--paper-shadow);
 }
 .footer {
-  background-color: var(--ink);
+  background-color: var(--surface-inverse);
 }
 .footer-name { font-size: clamp(1.95rem, 3.7vw, 3.7rem); }
 .footer-monogram { display: block; margin-bottom: var(--space-2); }
 .archive-page { background-image: var(--paper-grain); }
-.archive-page-heading { border-bottom: 1px solid #21131938; padding-block-end: var(--space-4); }
+.archive-page-heading { border-bottom: 1px solid var(--border-subtle); padding-block-end: var(--space-4); }
 .project-intro .archive-page-heading { border-bottom: 0; padding-block-end: 0; }
 
 @media (min-width: 64rem) {

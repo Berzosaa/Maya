@@ -127,7 +127,7 @@ export function ProfilePage({ page }: { page: 'about' | 'resume' | 'contact' }) 
   return <>
     <PageHeading title="Let's connect." description="I'm currently looking for an internship where I can apply what I've been learning at DePaul to design problems outside the classroom." />
     {profile.email && <a className="archive-action" href={`mailto:${profile.email}`}>Email Maya</a>}
-    {profile.linkedin && <a className="archive-action" href={profile.linkedin}>LinkedIn <ArrowIcon /></a>}
+    {profile.linkedin && <a className="archive-action" href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn <ArrowIcon /></a>}
     {!profile.email && !profile.linkedin && <p className="archive-empty">Direct contact details will be added here.</p>}
   </>
 }

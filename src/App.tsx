@@ -62,7 +62,7 @@ export default function App() {
           </nav>
           <nav aria-label="Connect">
             <h2>Connect</h2>
-            <a href="https://www.linkedin.com/in/berzosa-m/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn <ArrowIcon /></a>
+            {profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn <ArrowIcon /></a>}
             <Link to="/contact">Contact <ArrowIcon /></Link>
           </nav>
         </div>

@@ -56,7 +56,9 @@ export type StudioEntry = { slug: string; title: string; summary?: string; conte
 export const experiments: StudioEntry[] = []
 export const studioNotes: StudioEntry[] = []
 
-export const profile: { email?: string; linkedin?: string; resume?: string; portrait?: Asset; lifestyle?: Asset } = {}
+export const profile: { email?: string; linkedin?: string; resume?: string; portrait?: Asset; lifestyle?: Asset } = {
+  linkedin: 'https://www.linkedin.com/in/berzosa-m/',
+}
 
 export function assetUrl(path: string) {
   return import.meta.env.BASE_URL + path.replace(/^\/+/, '')
