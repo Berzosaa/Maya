@@ -30,3 +30,9 @@ Add projects, experiments, and Studio Notes entries in `src/archiveData.ts`. Giv
 - Add a project’s quick-view fields and case-study sections as the work becomes available. Optional empty sections are omitted in production.
 - In the development server, open a project and select **Show empty content slots** to preview the template. Quick view and full case study each have their own toggle.
 - Add approved portrait and lifestyle images, public contact details, and a résumé PDF in the profile settings in `src/archiveData.ts`.
+
+### Interactive portfolio content
+
+- Add worktable assets in `src/CreativeIntroduction.tsx`. Each asset needs a public-relative path and descriptive alt text.
+- Add project comparisons, prototypes, annotations, milestones, journal entries, summaries, skills, and methods in `src/archiveData.ts`. A comparison takes a before and an after image. A prototype can include a still preview and an optional HTTPS embed URL.
+- Add material to the portfolio case study through `portfolioStudy` in `src/archiveData.ts`. Use the existing profile fields there when a résumé PDF or email address is ready to publish.

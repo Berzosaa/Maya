@@ -3,7 +3,8 @@ import { MotionConfig, motion } from 'framer-motion'
 import { HashRouter, NavLink, matchPath, useLocation, useNavigationType } from 'react-router'
 import { SiteNavigation } from './SiteNavigation'
 import { ease, MotionEnabled } from './PortfolioMotion'
-import { MissingPage, ProfilePage, ProjectView, StudioPage, WorkPage } from './ArchiveContent'
+import { PortfolioOverview } from './PortfolioFeatures'
+import { MissingPage, PortfolioStudyPage, ProfilePage, ProjectView, StudioPage, WorkPage } from './ArchiveContent'
 import { experiments, projects, studioNotes } from './archiveData'
 
 const navigationLinks = [
@@ -14,6 +15,8 @@ const homeSections = ['top', 'main', 'work', 'approach', 'about', 'contact']
 
 function getPage(path: string) {
   if (path === '/work') return <WorkPage />
+  if (path === '/overview') return <PortfolioOverview />
+  if (path === '/studio-notes/portfolio') return <PortfolioStudyPage />
   if (path === '/about' || path === '/resume' || path === '/contact') return <ProfilePage page={path.slice(1) as 'about' | 'resume' | 'contact'} />
   const study = matchPath('/projects/:slug/case-study', path)
   const quick = matchPath('/projects/:slug', path)
@@ -39,6 +42,7 @@ function Pages({ home, enabled }: { home: ReactNode; enabled: boolean }) {
   const legacy = !window.location.hash.startsWith('#/') && homeSections.includes(location.pathname.slice(1))
   const homePage = location.pathname === '/' || legacy
   const pageKey = homePage ? 'home' : location.pathname
+  const animatePage = enabled && pageKey !== '/overview'
   const current = useRef<string | undefined>(undefined)
   const entryKey = `${location.key}:${location.pathname}${location.search}`
   const currentEntry = useRef(entryKey)
@@ -81,9 +85,9 @@ function Pages({ home, enabled }: { home: ReactNode; enabled: boolean }) {
   return (
     <motion.div
       key={pageKey}
-      initial={enabled && current.current !== undefined ? { opacity: 0.9 } : false}
+      initial={animatePage && current.current !== undefined ? { opacity: 0.9 } : false}
       animate={{ opacity: 1 }}
-      transition={{ duration: enabled ? 0.24 : 0, ease }}
+      transition={{ duration: animatePage ? 0.24 : 0, ease }}
     >
       {homePage ? home : <>
         <a className="skip-link" href={`#${location.pathname}?section=main`}>Skip to content</a>

@@ -59,6 +59,7 @@ export default function App() {
             <Link to="/resume">Résumé</Link>
             <Link to="/playground">Playground</Link>
             <Link to="/studio-notes">Studio Notes</Link>
+            <Link to="/overview">Quick overview</Link>
           </nav>
           <nav aria-label="Connect">
             <h2>Connect</h2>
@@ -90,11 +91,12 @@ export default function App() {
             <a href="#about" aria-current={current('about')}>About</a>
             <Link to="/resume">Resume</Link>
             <a href="#contact" aria-current={current('contact')}>Contact</a>
+            <Link to="/overview">Quick overview</Link>
           </SiteNavigation>
         </div>
         <p className="hero-discipline">Design &amp; Creative Technology</p>
         <h1><em>Maya</em><span>Berzosa</span></h1>
-        <p className="hero-purpose">Grounded in purpose<br />Guided by imagination</p>
+        <p className="hero-purpose">UX Design Student · Chicago, IL</p>
         <a className="hero-explore" href="#work">Explore <ArrowIcon direction="down" /></a>
       </header>
 
@@ -102,7 +104,7 @@ export default function App() {
         <CreativeIntroduction />
         <section className="archive" id="work" aria-labelledby="archive-heading">
           <Reveal><h2 id="archive-heading" tabIndex={-1}>The creative archive.</h2></Reveal>
-          <p className="archive-subtitle">Explorations in Design &amp; Technology</p>
+          <p className="archive-subtitle">Projects, 2026–present</p>
           <div className="archive-grid">
             <Reveal className="archive-lead">
               <p className="archive-intro">This archive documents my development as a designer through the projects I've taken on during my time at DePaul. Each project reflects my understanding of design at a different point in my education.</p>
@@ -115,7 +117,7 @@ export default function App() {
 
         <section className="approach" id="approach" aria-labelledby="approach-heading">
           <p className="eyebrow">My approach</p>
-          <Reveal><h2 id="approach-heading">From curiosity <em>to creation.</em></h2></Reveal>
+          <Reveal><h2 id="approach-heading">How I <em>work.</em></h2></Reveal>
           <ol className="phases">
             {phases.map((phase, index) => (
               <li className="phase" key={phase.art}>
@@ -137,7 +139,7 @@ export default function App() {
           </Reveal>
           <Reveal className="about-copy">
             <p className="eyebrow">Behind the design</p>
-            <h2 id="about-heading">Grounded in curiosity. <em>Guided by imagination.</em></h2>
+            <h2 id="about-heading">A little <em>about me.</em></h2>
             <p className="body-copy">I'm currently studying User Experience Design at DePaul University in Chicago. What drew me to UX was the realization that design has a much larger influence on our everyday experiences than we tend to notice.</p>
             <dl>
               <div><dt>Studying</dt><dd>UX Design, DePaul University</dd></div>

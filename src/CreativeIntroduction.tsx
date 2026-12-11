@@ -1,9 +1,19 @@
+import { useRef, useState } from 'react'
 import { ArchiveImage } from './ArchiveImage'
-import type { Asset } from './archiveData'
+import { velvetOrchid, type Asset } from './archiveData'
 import './creativeDesk.css'
 
+const deskDetails = {
+  sketchbook: { title: 'Sketchbook', description: 'I use sketches to get an idea out of my head before I decide how it should work.', placeholder: 'Sketchbook pages will go here.' },
+  palette: { title: 'Color studies', description: 'These are colors from the portfolio palette. I use them to see which parts of a composition draw attention first.', placeholder: 'Earlier palette experiments will go here.' },
+  type: { title: 'Typography experiments', description: 'This specimen uses the serif and sans-serif from the portfolio so I can compare how they read at different sizes.', placeholder: 'More type specimens will go here.' },
+  wireframe: { title: 'Wireframe explorations', description: 'The drawing on the desk is a layout study. It gives me a way to think about the order of a page before adding details.', placeholder: 'Project wireframes will go here.' },
+  notes: { title: 'Field notes', description: 'I want a place to keep track of details I notice away from the screen.', placeholder: 'Field notes will go here.' },
+}
+type DeskArtifact = keyof typeof deskDetails
+
 // Add approved studies here using paths relative to public/ and descriptive alt text.
-const deskAssets: Partial<Record<'wireframe' | 'type' | 'palette', Asset>> = {}
+const deskAssets: Partial<Record<DeskArtifact, Asset>> = {}
 
 function Wireframe() {
   return (
@@ -22,33 +32,53 @@ function Wireframe() {
 }
 
 export function CreativeIntroduction() {
+  const [selected, setSelected] = useState<DeskArtifact>('sketchbook')
+  const dialog = useRef<HTMLDialogElement>(null)
+  const returnFocus = useRef<HTMLButtonElement>(null)
+  const item = deskDetails[selected]
+  const artifactButton = (id: DeskArtifact, visible = false) =>
+    <button type="button" className={visible ? 'desk-extra' : 'desk-artifact-hit'} aria-haspopup="dialog"
+      onClick={event => {
+        returnFocus.current = event.currentTarget
+        setSelected(id)
+        dialog.current?.showModal()
+      }}>
+      <span className={visible ? undefined : 'sr-only'}>{deskDetails[id].title}</span>
+    </button>
+
   return (
     <section className="creative-desk" aria-labelledby="creative-introduction">
-      <h2 className="desk-statement" id="creative-introduction">Design begins <em>with noticing.</em></h2>
+      <div className="desk-copy">
+        <h2 className="desk-statement" id="creative-introduction">The way <em>I see design.</em></h2>
+        <div className="desk-extras">{artifactButton('sketchbook', true)}{artifactButton('notes', true)}</div>
+      </div>
 
       <div className="desk-composition">
         <div className="desk-paper desk-type">
+          {artifactButton('type')}
           {deskAssets.type ? <ArchiveImage asset={deskAssets.type} className="desk-asset" /> : (
             <div className="desk-type-specimen" aria-hidden="true">
               <span className="desk-label">Type study</span>
               <span className="desk-type-large">Aa</span>
-              <span className="desk-type-line">Observe. Look again.</span>
+              <span className="desk-type-line">Type at different sizes.</span>
               <span className="desk-type-alphabet">abcdefg · 0123456</span>
             </div>
           )}
         </div>
 
         <div className="desk-paper desk-wireframe">
+          {artifactButton('wireframe')}
           {deskAssets.wireframe ? <ArchiveImage asset={deskAssets.wireframe} className="desk-asset" /> : (
             <div className="desk-wireframe-sheet" aria-hidden="true">
               <span className="desk-label">Layout study</span>
               <Wireframe />
-              <span className="desk-annotation desk-wire-note">What catches my eye?</span>
+              <span className="desk-annotation desk-wire-note">What I notice first</span>
             </div>
           )}
         </div>
 
         <div className="desk-paper desk-palette">
+          {artifactButton('palette')}
           {deskAssets.palette ? <ArchiveImage asset={deskAssets.palette} className="desk-asset" /> : (
             <div className="desk-palette-sheet" aria-hidden="true">
               <span className="desk-label">Palette</span>
@@ -57,6 +87,21 @@ export function CreativeIntroduction() {
           )}
         </div>
       </div>
+      <dialog className="desk-dialog" ref={dialog} aria-labelledby="desk-dialog-title"
+        onClose={() => returnFocus.current?.focus({ preventScroll: true })}>
+        <form method="dialog"><button type="submit" className="feature-button">Close</button></form>
+        <h2 id="desk-dialog-title">{item.title}</h2>
+        <p>{item.description}</p>
+        {deskAssets[selected] && <ArchiveImage key={selected} asset={deskAssets[selected]} />}
+        {selected === 'wireframe' && <div className="desk-detail-sample"><Wireframe /></div>}
+        {selected === 'type' && <div className="desk-detail-sample">
+          <p className="desk-detail-type">Aa · Cormorant Garamond</p><p>DM Sans · For body text and labels</p>
+        </div>}
+        {selected === 'palette' && <ul className="desk-detail-colors">
+          {velvetOrchid.map(([name, hex]) => <li key={hex}><span style={{ background: hex }} aria-hidden="true" />{name} <code>{hex}</code></li>)}
+        </ul>}
+        {!deskAssets[selected] && <p className="archive-empty">{item.placeholder}</p>}
+      </dialog>
     </section>
   )
 }
